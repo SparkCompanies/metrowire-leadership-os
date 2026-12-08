@@ -880,6 +880,18 @@ const fmt = (v, u) => u === "$k" ? "$" + Math.round(v) + "k" : u === "%" ? (Math
 const ok = (n, v) => n.dir === ">=" ? v >= n.goal : v <= n.goal;
 const mmss = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
 const initials = (n) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
+/* relative-date helpers so the demo is always "now" */
+const _D = (n) => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
+const _M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], _DL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], _ML = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const _sd = (n) => { const x = _D(n); return `${_M[x.getMonth()]} ${x.getDate()}`; };
+const _sdy = (n) => `${_sd(n)}, ${_D(n).getFullYear()}`;
+const _ld = (n) => { const x = _D(n); return `${_DL[x.getDay()]}, ${_ML[x.getMonth()]} ${x.getDate()}, ${x.getFullYear()}`; };
+const _QN = () => { const d = new Date(); return `Q${Math.floor(d.getMonth() / 3) + 1} ${d.getFullYear()}`; };
+const _QEND = () => { const d = new Date(); return new Date(d.getFullYear(), Math.floor(d.getMonth() / 3) * 3 + 3, 0); };
+const _QENDS = () => { const e = _QEND(); return `${_M[e.getMonth()]} ${e.getDate()}`; };
+const _QDAYS = () => Math.max(0, Math.round((_QEND() - _D(0)) / 86400000));
+const _nextDow = (dow, minDays) => { let n = minDays; while (_D(n).getDay() !== dow) n++; return n; };
+const _slots = () => { const out = []; let n = 1; const times = ["3:00 PM", "9:30 AM", "1:00 PM", "11:00 AM"]; while (out.length < 4) { const x = _D(n); if (x.getDay() !== 0 && x.getDay() !== 6) out.push(`${_DL[x.getDay()].slice(0, 3)} ${_sd(n)}, ${times[out.length]}`); n++; } return out; };
 
 /* ---------------- people (fictional names, Metro Wire seats) ---------------- */
 const people = [
@@ -923,12 +935,12 @@ const lead = {
     N("cash", "Cash balance", "pr", 1500, ">=", "$k", series(1580, 90)), N("turn", "Team member turnover", "jr", 15, "<=", "%", series(13.8, 2.2, 13, 10)),
   ],
   priorities: [
-    PR("p1", "Add 12,000 sq ft of rack space in Iowa City", "to", "company", "on", [["Racking ordered", 1], ["Floor prepped", 1], ["Install week of Nov 9", 0], ["Stocked by Nov 30", 0]]),
+    PR("p1", "Add 12,000 sq ft of rack space in Iowa City", "to", "company", "on", [["Racking ordered", 1], ["Floor prepped", 1], ["Racking installed", 0], ["Stocked and turning", 0]]),
     PR("p2", "Win three new utility blanket-order agreements", "lc", "company", "off", [["First agreement signed", 1], ["Second signed", 0], ["Third signed", 0]]),
     PR("p3", "Cut-and-reel service live in Atlanta", "to", "company", "on", [["Machine delivered", 1], ["Team trained", 1], ["First 20 jobs shipped", 0]]),
-    PR("p4", "Close Q3 books in five business days", "pr", "individual", "done", [["Closed Oct 7", 1]]),
+    PR("p4", "Close Q3 books in five business days", "pr", "individual", "done", [["Closed in four days", 1]]),
     PR("p5", "Hire a Safety & Compliance Manager", "jr", "individual", "off", [["Role posted", 1], ["Finalists interviewed", 1], ["Offer accepted", 0]]),
-    PR("p6", "Draft the 3-year picture for the board", "dw", "individual", "on", [["Leadership offsite", 1], ["Draft to Marcus", 0], ["Board review Dec 10", 0]]),
+    PR("p6", "Draft the 3-year picture for the board", "dw", "individual", "on", [["Leadership offsite", 1], ["Draft to Marcus", 0], ["Board review", 0]]),
     PR("p7", "Warehouse overtime under 8% of hours", "mb", "individual", "on", [["Baseline measured (11%)", 1], ["Second-shift coverage plan", 0]]),
   ],
   issues: [
@@ -956,7 +968,7 @@ const ops = {
     N("o7", "Receiving backlog", "dh", 20, "<=", "", series(16, 8)), N("o8", "Cycle count accuracy", "ra", 98, ">=", "%", series(98.4, 1.2, 13, 10)),
   ],
   priorities: [
-    PR("op1", "Add 12,000 sq ft of rack space in Iowa City", "to", "team", "on", [["Racking ordered", 1], ["Floor prepped", 1], ["Install week of Nov 9", 0], ["Stocked by Nov 30", 0]]),
+    PR("op1", "Add 12,000 sq ft of rack space in Iowa City", "to", "team", "on", [["Racking ordered", 1], ["Floor prepped", 1], ["Racking installed", 0], ["Stocked and turning", 0]]),
     PR("op2", "Cut-and-reel service live in Atlanta", "dh", "team", "on", [["Machine delivered", 1], ["Team trained", 1], ["First 20 jobs shipped", 0]]),
     PR("op3", "Warehouse overtime under 8% of hours", "mb", "team", "off", [["Baseline measured (11%)", 1], ["Second-shift coverage plan", 0], ["Two counter reps hired", 0]]),
     PR("op4", "Cycle counts on a weekly cadence at all three DCs", "ra", "individual", "on", [["Count schedule built", 1], ["Sterling Heights and Iowa City live", 1], ["Atlanta live", 0]]),
@@ -987,7 +999,7 @@ const sales = {
   ],
   priorities: [
     PR("sp1", "Win three new utility blanket-order agreements", "lc", "team", "off", [["First agreement signed", 1], ["Second signed", 0], ["Third signed", 0]]),
-    PR("sp2", "Launch the renewable energy landing page", "bt", "team", "on", [["Copy approved", 1], ["Design done", 1], ["Live Oct 15", 0]]),
+    PR("sp2", "Launch the renewable energy landing page", "bt", "team", "on", [["Copy approved", 1], ["Design done", 1], ["Page live", 0]]),
     PR("sp3", "Rebuild the quote template in the CRM", "sp", "individual", "on", [["Fields mapped", 1], ["Template built", 0], ["Team trained", 0]]),
     PR("sp4", "Reactivate 20 dormant contractor accounts", "cn", "individual", "off", [["List built (61 accounts)", 1], ["First 10 calls", 1], ["5 reactivated", 0]]),
   ],
@@ -1015,7 +1027,7 @@ const fin = {
     N("f7", "Onboarding completed on time", "ko", 90, ">=", "%", series(91, 6, 13, 10)), N("f8", "Payroll errors", "ko", 0, "<=", "", [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]),
   ],
   priorities: [
-    PR("fp1", "Close Q3 books in five business days", "pr", "team", "done", [["Closed Oct 7", 1]]),
+    PR("fp1", "Close Q3 books in five business days", "pr", "team", "done", [["Closed in four days", 1]]),
     PR("fp2", "Hire a Safety & Compliance Manager", "jr", "team", "off", [["Role posted", 1], ["Finalists interviewed", 1], ["Offer accepted", 0]]),
     PR("fp3", "Move to a weekly cash forecast", "nw", "individual", "on", [["Template built", 1], ["Four weeks of actuals", 0]]),
     PR("fp4", "New-hire onboarding checklist in the LMS", "ko", "individual", "on", [["Checklist drafted", 1], ["Loaded to LMS", 1], ["First cohort through", 0]]),
@@ -1075,33 +1087,33 @@ S.ui = { editRoles: false, editSeat: null, qcOpen: false, msgOpen: false, bookOp
 S.values = ["Partnerships", "Quality", "Inventory", "Solutions"];
 S.reports = { dw: ["mb"], mb: ["lc", "to", "pr", "jr"], lc: ["cn", "sp", "bt"], to: ["af", "dh", "ra"], pr: ["nw"], jr: ["ko"] };
 const mkReview = (vals, roles, w, nw, ch) => ({ values: vals, roles, pri: {}, working: w, notWorking: nw, change: ch, share: false });
-S.q11 = { sel: null, quarter: "Q4 2026", pairs: [] };
+S.q11 = { sel: null, quarter: _QN(), pairs: [] };
 Object.entries(S.reports).forEach(([l, rs]) => rs.forEach((r) => S.q11.pairs.push({ id: l + "-" + r, leader: l, report: r, done: null, review: mkReview({}, {}, "", "", "") })));
 const seed = (id, date, vals, roles, w, nw, ch) => { const p = S.q11.pairs.find((x) => x.id === id); p.done = date; p.review = mkReview(vals, roles, w, nw, ch); };
-seed("to-af", "Sep 12", { "Own it": "plus", "Keep it moving": "plus", "Straight talk": "mixed", "Safe every mile": "plus" }, { "Sterling Heights warehouse": "strong", "Will-call and dock": "ok", "Cut-and-reel": "strong" }, "Sterling Heights is the cleanest DC we have and will-call customers say so.", "Dock door 3 has been broken for three weeks and it took a headline to surface it.", "Bring facilities problems to the Monday meeting the week they happen.");
-seed("lc-sp", "Sep 9", { "Own it": "plus", "Keep it moving": "plus", "Straight talk": "plus", "Safe every mile": "plus" }, { "Inbound quotes": "strong", "CRM hygiene": "ok", "Quote turnaround": "needs" }, "One hundred forty quotes in a week. Contractors mention Sam by name.", "Turnaround slipped to two days when volume spiked.", "Sam takes the quote template rebuild as his priority, not a side project.");
-seed("pr-nw", "Sep 5", { "Own it": "plus", "Keep it moving": "mixed", "Straight talk": "plus", "Safe every mile": "plus" }, { "AR collections": "ok", "Invoicing": "strong", "Timecards": "ok" }, "Invoices go out inside two days almost every week.", "Collections calls wait until month end.", "Top five past-due accounts get a call every Tuesday.");
-seed("jr-ko", "Aug 28", { "Own it": "plus", "Keep it moving": "plus", "Straight talk": "mixed", "Safe every mile": "plus" }, { "Onboarding": "strong", "Benefits": "ok", "Policy": "ok" }, "The onboarding checklist is in the LMS and the first cohort finished on time.", "Kim hears about benefits problems secondhand.", "Kim joins the Wednesday meeting for the Headlines segment.");
-seed("to-dh", "Aug 26", { "Own it": "plus", "Keep it moving": "mixed", "Straight talk": "plus", "Safe every mile": "plus" }, { "Atlanta distribution center": "ok", "Second shift": "needs", "Reel trailers": "ok" }, "Atlanta picking accuracy is the best of the three DCs.", "Second shift has been thin since June with no coverage plan.", "Derek owns the second-shift plan and reports on it every Monday.");
+seed("to-af", _sd(-12), { "Own it": "plus", "Keep it moving": "plus", "Straight talk": "mixed", "Safe every mile": "plus" }, { "Sterling Heights warehouse": "strong", "Will-call and dock": "ok", "Cut-and-reel": "strong" }, "Sterling Heights is the cleanest DC we have and will-call customers say so.", "Dock door 3 has been broken for three weeks and it took a headline to surface it.", "Bring facilities problems to the Monday meeting the week they happen.");
+seed("lc-sp", _sd(-15), { "Own it": "plus", "Keep it moving": "plus", "Straight talk": "plus", "Safe every mile": "plus" }, { "Inbound quotes": "strong", "CRM hygiene": "ok", "Quote turnaround": "needs" }, "One hundred forty quotes in a week. Contractors mention Sam by name.", "Turnaround slipped to two days when volume spiked.", "Sam takes the quote template rebuild as his priority, not a side project.");
+seed("pr-nw", _sd(-19), { "Own it": "plus", "Keep it moving": "mixed", "Straight talk": "plus", "Safe every mile": "plus" }, { "AR collections": "ok", "Invoicing": "strong", "Timecards": "ok" }, "Invoices go out inside two days almost every week.", "Collections calls wait until month end.", "Top five past-due accounts get a call every Tuesday.");
+seed("jr-ko", _sd(-27), { "Own it": "plus", "Keep it moving": "plus", "Straight talk": "mixed", "Safe every mile": "plus" }, { "Onboarding": "strong", "Benefits": "ok", "Policy": "ok" }, "The onboarding checklist is in the LMS and the first cohort finished on time.", "Kim hears about benefits problems secondhand.", "Kim joins the Wednesday meeting for the Headlines segment.");
+seed("to-dh", _sd(-29), { "Own it": "plus", "Keep it moving": "mixed", "Straight talk": "plus", "Safe every mile": "plus" }, { "Atlanta distribution center": "ok", "Second shift": "needs", "Reel trailers": "ok" }, "Atlanta picking accuracy is the best of the three DCs.", "Second shift has been thin since June with no coverage plan.", "Derek owns the second-shift plan and reports on it every Monday.");
 S.coach = {
   name: "Rachel Kim", title: "Business coach", firm: "Kim Leadership Advisory", since: "January 2025",
-  next: { what: "Quarterly session", when: "Tuesday, October 13, 2026", time: "8:30 AM to 4:30 PM", where: "Metro Wire HQ, Sterling Heights, training room" },
-  last: "July 14, 2026",
+  next: { what: "Quarterly session", n: _nextDow(2, 28), when: _ld(_nextDow(2, 28)), time: "8:30 AM to 4:30 PM", where: "Metro Wire HQ, Sterling Heights, training room" },
+  last: _sdy(-56),
   folders: [{ id: "prep", name: "Session prep" }, { id: "qs", name: "Quarterly sessions" }, { id: "hand", name: "Coach handouts" }, { id: "wb", name: "Whiteboards" }],
   docs: [
-    { id: uid(), name: "Q4 2026 session prep questionnaire", type: "doc", by: "coach", date: "Sep 22, 2026", size: "48 KB", folder: "prep" },
-    { id: uid(), name: "Roles chart draft, Iowa City seats", type: "board", by: "to", date: "Sep 18, 2026", size: "", folder: "wb" },
-    { id: uid(), name: "Metro Wire Vision & Plan v7", type: "doc", by: "mb", date: "Sep 10, 2026", size: "212 KB", folder: "qs" },
-    { id: uid(), name: "Compensation bands worksheet", type: "sheet", by: "jr", date: "Aug 29, 2026", size: "96 KB", folder: "qs" },
-    { id: uid(), name: "Q3 quarterly session recap", type: "pdf", by: "coach", date: "Jul 15, 2026", size: "1.2 MB", folder: "qs" },
-    { id: uid(), name: "Q4 priorities brainstorm", type: "board", by: "coach", date: "Jul 14, 2026", size: "", folder: "wb" },
-    { id: uid(), name: "Meeting facilitation cheat sheet", type: "pdf", by: "coach", date: "Jun 2, 2026", size: "340 KB", folder: "hand" },
-    { id: uid(), name: "Scorecard design principles", type: "pdf", by: "coach", date: "May 20, 2026", size: "280 KB", folder: "hand" },
+    { id: uid(), name: "Quarterly session prep questionnaire", type: "doc", by: "coach", date: _sdy(-6), size: "48 KB", folder: "prep" },
+    { id: uid(), name: "Roles chart draft, Iowa City seats", type: "board", by: "to", date: _sdy(-10), size: "", folder: "wb" },
+    { id: uid(), name: "Metro Wire Vision & Plan v7", type: "doc", by: "mb", date: _sdy(-18), size: "212 KB", folder: "qs" },
+    { id: uid(), name: "Compensation bands worksheet", type: "sheet", by: "jr", date: _sdy(-30), size: "96 KB", folder: "qs" },
+    { id: uid(), name: "Last quarterly session recap", type: "pdf", by: "coach", date: _sdy(-55), size: "1.2 MB", folder: "qs" },
+    { id: uid(), name: "Quarterly priorities brainstorm", type: "board", by: "coach", date: _sdy(-56), size: "", folder: "wb" },
+    { id: uid(), name: "Meeting facilitation cheat sheet", type: "pdf", by: "coach", date: _sdy(-98), size: "340 KB", folder: "hand" },
+    { id: uid(), name: "Scorecard design principles", type: "pdf", by: "coach", date: _sdy(-111), size: "280 KB", folder: "hand" },
   ],
   notes: [
-    { date: "Sep 16, 2026", text: "Ratings are holding above 8 on Leadership and Ops. Sales dipped to 7 twice; watch whether issues are getting solved or just discussed. Bring the two counter rep resignations in Atlanta to the quarterly as a people-process issue, not a hiring issue." },
-    { date: "Jul 15, 2026", text: "Good session. The team agreed the 3-year picture needs a fourth-DC answer before the board sees it. Marcus owns the 90-day check-in on overtime. Reminder: Headlines are for headlines, not for solving." },
-    { date: "Apr 22, 2026", text: "Scorecard is finally weekly and owned. Next: get departmental meetings running with their own numbers so Leadership stops carrying the whole company's list." },
+    { date: _sdy(-22), text: "Ratings are holding above 8 on Leadership and Ops. Sales dipped to 7 twice; watch whether issues are getting solved or just discussed. Bring the two counter rep resignations in Atlanta to the quarterly as a people-process issue, not a hiring issue." },
+    { date: _sdy(-55), text: "Good session. The team agreed the 3-year picture needs a fourth-DC answer before the board sees it. Marcus owns the 90-day check-in on overtime. Reminder: Headlines are for headlines, not for solving." },
+    { date: _sdy(-139), text: "Scorecard is finally weekly and owned. Next: get departmental meetings running with their own numbers so Leadership stops carrying the whole company's list." },
   ],
   prep: { total: 6, submitted: ["dw", "pr", "lc", "to"], open: false },
   booked: null,
@@ -1135,7 +1147,7 @@ const teamDue = (t) => shortDate(addDays(teamDate(t), 7));
 const reseedDues = () => S.order.forEach((id) => S.teams[id].todos.forEach((x) => { if (!x.fromMeeting && /^(Sep|Aug) /.test(x.due || "")) x.due = shortDate(teamDate(S.teams[id])); }));
 const weekOfLabel = () => `Week of ${shortDate(weekStart())}, ${weekStart().getFullYear()}`;
 /* ---------------- persistence (per browser) ---------------- */
-const SAVE_KEY = "mwc-los-demo-v10";
+const SAVE_KEY = "mwc-los-demo-v11";
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ S }, (k, v) => v instanceof Set ? { __set: [...v] } : v)); } catch (e) {} }
 function load() {
   try { const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
@@ -1446,7 +1458,7 @@ function renderMeet() {
   const body = m.finished ? segWrap() : ({ checkin: segCheckin, numbers: segNumbers, priorities: segPriorities, headlines: segHeadlines, todos: segTodos, issues: segIssues, wrap: segWrap })[seg.id]();
   return `<div class="stage">
     <div class="s-top">
-      <div class="who">${brandMarkSmall()}<b>${esc(t.name)}</b><span>${esc(S.company)}</span><span>${esc(teamDateLong(t))}</span></div>
+      <div class="who">${brandMarkSmall()}<b>${esc(t.name)}</b><span>${esc(S.company)}</span><span>${esc(longDate(todayD()))}</span></div>
       <div class="row">
         <div class="tot"><span id="tot-clock">${mmss(total(m))}</span><span>of 90:00</span></div>
         <div class="row" style="gap:6px">
@@ -1490,7 +1502,7 @@ const priItem = (p, meeting) => `<div class="item"><span class="dot ${p.status =
   ${meeting && p.status === "off" ? `<button class="btn sm" data-act="priToIssue" data-id="${p.id}">To issues</button>` : ""}</div>`;
 function segPriorities() {
   const t = T(), a = t.priorities.filter((p) => p.scope !== "individual"), b = t.priorities.filter((p) => p.scope === "individual");
-  return `<div class="grid g2">${card(t.id === "lead" ? "Company" : "Team", `<div class="list">${a.map((p) => priItem(p, true)).join("")}</div>`, "Q4, due Dec 31")}${card("Individual", `<div class="list">${b.map((p) => priItem(p, true)).join("")}</div>`)}</div>`;
+  return `<div class="grid g2">${card(t.id === "lead" ? "Company" : "Team", `<div class="list">${a.map((p) => priItem(p, true)).join("")}</div>`, `${_QN().split(" ")[0]}, due ${_QENDS()}`)}${card("Individual", `<div class="list">${b.map((p) => priItem(p, true)).join("")}</div>`)}</div>`;
 }
 const hlList = (kind) => T().headlines.filter((h) => h.kind === kind).map((h) => `<div class="item hasm"><span class="tag ${h.good ? "good" : "bad"}">${h.good ? "Good" : "Bad"}</span><div class="txt">${esc(h.text)}</div>${h.good ? "" : `<button class="btn sm" data-act="hlToIssue" data-id="${h.id}">To issues</button>`}${rowMenu("head", h.id)}</div>`).join("") || `<div class="empty">Nothing yet.</div>`;
 function segHeadlines() {
@@ -1531,7 +1543,7 @@ function segWrap() {
 function draftRecap() {
   const t = T(), m = t.meeting, miss = t.numbers.filter((n) => !ok(n, n.vals[12])), off = t.priorities.filter((p) => p.status === "off"), lw = t.todos.filter((x) => !x.fromMeeting), newT = t.todos.filter((x) => x.fromMeeting), solved = t.issues.filter((i) => i.solved), up = t.issues.filter((i) => i.escalated);
   const lines = [
-    `${t.name} ${S.labels.meet.toLowerCase()} recap, ${S.company}`, `${teamDateLong(t)}. ${mmss(total(m)).replace(/^0/, "")} elapsed${m.rating ? `, rated ${m.rating}/10` : ""}.`, ``,
+    `${t.name} ${S.labels.meet.toLowerCase()} recap, ${S.company}`, `${longDate(todayD())}. ${mmss(total(m)).replace(/^0/, "")} elapsed${m.rating ? `, rated ${m.rating}/10` : ""}.`, ``,
     `Numbers: ${t.numbers.length - miss.length} of ${t.numbers.length} on goal.` + (miss.length ? ` Missed: ${miss.map((n) => `${n.name} (${fmt(n.vals[12], n.unit)} vs ${fmt(n.goal, n.unit)})`).join("; ")}.` : ""),
     `Priorities: ${t.priorities.filter((p) => p.status === "on").length} on track, ${off.length} off track, ${t.priorities.filter((p) => p.status === "done").length} done.` + (off.length ? ` Off track: ${off.map((p) => `${p.title} (${first(p.owner)})`).join("; ")}.` : ""),
     `Last week's to-dos: ${lw.filter((x) => x.done).length} of ${lw.length} done.` + (lw.some((x) => !x.done) ? ` Carried over: ${lw.filter((x) => !x.done).map((x) => `${x.text} (${first(x.owner)})`).join("; ")}.` : ""), ``,
@@ -1558,7 +1570,7 @@ function renderCompany() {
     <div class="grid g2" style="margin-top:18px">${S.order.map((id) => teamCard(S.teams[id])).join("")}</div>
     <div class="grid g2" style="margin-top:18px">
       ${card("Sent up to leadership", up.length ? `<div class="list">${up.map((i) => `<div class="item"><span class="tag acc">${esc(i.from)}</span><div class="txt">${esc(i.text)}</div>${ownerTag(i.owner)}</div>`).join("")}</div>` : `<div class="empty">Nothing waiting. Open a department's meeting, pick an issue, and choose "Send up" to see it land here.</div>`, `${up.length} waiting for Thursday`)}
-      ${card("Company priorities", `<div class="list">${S.teams.lead.priorities.filter((p) => p.scope === "company").map((p) => priItem(p, false)).join("")}</div>`, "Q4 2026")}
+      ${card("Company priorities", `<div class="list">${S.teams.lead.priorities.filter((p) => p.scope === "company").map((p) => priItem(p, false)).join("")}</div>`, _QN())}
     </div>`;
 }
 
@@ -1601,7 +1613,7 @@ function renderHome() {
           <form class="row" data-form="homeTodo" style="margin-bottom:10px"><input class="input" name="text" placeholder="Add a to-do" style="flex:1;min-width:200px" required><select class="input" name="team" style="width:170px"><option value="personal">Personal</option>${teams.map((t) => `<option value="${t}">${esc(S.teams[t].name)}</option>`).join("")}</select><button class="btn">${ic("plus")} Add</button></form>
           <div class="tabs"><button class="${tab === "open" ? "on" : ""}" data-act="homeTab" data-t="open">Active (${open.length})</button><button class="${tab === "done" ? "on" : ""}" data-act="homeTab" data-t="done">Completed (${done.length})</button></div>
           <div class="list">${shown.map(todoRow).join("") || `<div class="empty">${tab === "open" ? "Nothing open. Add one above or solve an issue in a meeting." : "Nothing completed yet this week."}</div>`}</div></div></div>
-        <div class="card" style="margin-top:18px"><div class="card-h"><h2>My ${esc(S.labels.pri).toLowerCase()}</h2><span class="kbd">Q4 2026</span></div><div class="card-b list">${pris.map((p) => `<div class="item"><span class="dot ${p.status === "on" || p.status === "done" ? "good" : "bad"}"></span><div class="txt"><div>${esc(p.title)}</div><div class="meta">${p.milestones.filter((m) => m[1]).length} of ${p.milestones.length} milestones</div></div>${p.teams.map(teamTag).join("")}<div class="bar" style="width:70px"><i style="width:${p.milestones.filter((m) => m[1]).length / p.milestones.length * 100}%"></i></div>${p.status === "done" ? `<span class="tag acc">Done</span>` : `<button class="btn sm ${p.status === "on" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="on" style="${p.status === "on" ? "border-color:var(--good);color:var(--good)" : ""}">On</button><button class="btn sm ${p.status === "off" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="off" style="${p.status === "off" ? "border-color:var(--bad);color:var(--bad)" : ""}">Off</button>`}</div>`).join("") || `<div class="empty">No priorities in your name this quarter.</div>`}</div></div>
+        <div class="card" style="margin-top:18px"><div class="card-h"><h2>My ${esc(S.labels.pri).toLowerCase()}</h2><span class="kbd">${_QN()}</span></div><div class="card-b list">${pris.map((p) => `<div class="item"><span class="dot ${p.status === "on" || p.status === "done" ? "good" : "bad"}"></span><div class="txt"><div>${esc(p.title)}</div><div class="meta">${p.milestones.filter((m) => m[1]).length} of ${p.milestones.length} milestones</div></div>${p.teams.map(teamTag).join("")}<div class="bar" style="width:70px"><i style="width:${p.milestones.filter((m) => m[1]).length / p.milestones.length * 100}%"></i></div>${p.status === "done" ? `<span class="tag acc">Done</span>` : `<button class="btn sm ${p.status === "on" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="on" style="${p.status === "on" ? "border-color:var(--good);color:var(--good)" : ""}">On</button><button class="btn sm ${p.status === "off" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="off" style="${p.status === "off" ? "border-color:var(--bad);color:var(--bad)" : ""}">Off</button>`}</div>`).join("") || `<div class="empty">No priorities in your name this quarter.</div>`}</div></div>
         <div class="card" style="margin-top:18px"><div class="card-h"><h2>My ${esc(S.labels.issue).toLowerCase()}</h2><span class="kbd">${issues.length} open</span></div><div class="card-b list">${issues.map((i) => `<div class="item">${i.rank ? `<span class="rank on">${i.rank}</span>` : `<span class="rank"></span>`}<div class="txt">${esc(i.text)}</div>${teamTag(i.team)}<button class="btn sm ghost" data-act="openTeam" data-team="${i.team}">Open</button></div>`).join("") || `<div class="empty">Nothing on your name. Good week.</div>`}</div></div>
       </div>
       <div>
@@ -1668,8 +1680,8 @@ function renderCoach() {
       <div class="card"><div class="card-b"><div class="coach-id"><span class="av">${initials(c.name)}</span><div><b>${esc(c.name)}</b><span>${esc(c.title)}, ${esc(c.firm)}. Working with ${esc(S.company)} since ${esc(c.since)}.</span></div></div>
         <div class="row" style="margin-top:16px;gap:8px"><button class="btn sm ${S.ui.msgOpen ? "primary" : ""}" data-act="ui" data-k="msgOpen">${ic("mail")} Message Rachel</button><button class="btn sm ${S.ui.bookOpen ? "primary" : ""}" data-act="ui" data-k="bookOpen">Book a check-in</button><a class="btn sm ghost" href="#console">See what Rachel sees</a></div>
         ${S.ui.msgOpen ? `<form data-form="msg" style="margin-top:14px"><textarea class="input" name="m" rows="3" placeholder="Rachel, before Tuesday..." required></textarea><div class="row" style="margin-top:8px"><button class="btn primary sm">Send</button><span class="kbd">Goes to Rachel by email and shows in her console.</span></div></form>` : ""}
-        ${S.ui.bookOpen ? `<div style="margin-top:14px"><div class="kbd" style="margin-bottom:8px">Rachel's open 30-minute slots this week</div><div class="row">${["Thu Sep 24, 3:00 PM", "Fri Sep 25, 9:30 AM", "Fri Sep 25, 1:00 PM", "Mon Sep 28, 11:00 AM"].map((s) => `<button class="btn sm ${c.booked === s ? "primary" : ""}" data-act="book" data-s="${s}">${s}</button>`).join("")}</div>${c.booked ? `<div class="kbd" style="margin-top:8px">Booked. Invite sent to you and Rachel for ${esc(c.booked)}.</div>` : ""}</div>` : ""}</div></div>
-      <div class="card"><div class="card-b"><div class="next"><div class="cal"><b>OCT</b><span>13</span></div><div class="txt"><b>${esc(c.next.what)}</b>${esc(c.next.when)}, ${esc(c.next.time)}<br>${esc(c.next.where)}<br><span class="kbd">Last session ${esc(c.last)}</span></div></div></div></div>
+        ${S.ui.bookOpen ? `<div style="margin-top:14px"><div class="kbd" style="margin-bottom:8px">Rachel's open 30-minute slots this week</div><div class="row">${_slots().map((s) => `<button class="btn sm ${c.booked === s ? "primary" : ""}" data-act="book" data-s="${s}">${s}</button>`).join("")}</div>${c.booked ? `<div class="kbd" style="margin-top:8px">Booked. Invite sent to you and Rachel for ${esc(c.booked)}.</div>` : ""}</div>` : ""}</div></div>
+      <div class="card"><div class="card-b"><div class="next"><div class="cal"><b>${_M[_D(c.next.n || 21).getMonth()].toUpperCase()}</b><span>${_D(c.next.n || 21).getDate()}</span></div><div class="txt"><b>${esc(c.next.what)}</b>${esc(c.next.when)}, ${esc(c.next.time)}<br>${esc(c.next.where)}<br><span class="kbd">Last session ${esc(c.last)}</span></div></div></div></div>
     </div>
     ${board}
     <div class="card" style="margin-bottom:18px"><div class="card-h"><h2>Tools from your coach</h2><span class="kbd">Used before and between sessions</span></div><div class="card-b tools">
@@ -1719,13 +1731,13 @@ function renderNumbers() {
 }
 function renderPriorities() {
   const t = T();
-  const pc = (p) => `<div class="card"><div class="card-b"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 style="font-size:19px">${esc(p.title)}</h2><div class="kbd" style="margin-top:4px">${p.scope === "company" ? "Company" : p.scope === "team" ? "Team" : "Individual"}, due Dec 31</div></div>${p.status === "done" ? `<span class="tag acc">Done</span>` : `<span class="tag ${p.status === "on" ? "good" : "bad"}">${p.status === "on" ? "On track" : "Off track"}</span>`}</div>
+  const pc = (p) => `<div class="card"><div class="card-b"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 style="font-size:19px">${esc(p.title)}</h2><div class="kbd" style="margin-top:4px">${p.scope === "company" ? "Company" : p.scope === "team" ? "Team" : "Individual"}, due ${_QENDS()}</div></div>${p.status === "done" ? `<span class="tag acc">Done</span>` : `<span class="tag ${p.status === "on" ? "good" : "bad"}">${p.status === "on" ? "On track" : "Off track"}</span>`}</div>
     <div class="list" style="margin-top:12px">${p.milestones.map((mm, i) => `<div class="item" style="padding:7px 0"><button class="check ${mm[1] ? "on" : ""}" data-act="ms" data-id="${p.id}" data-i="${i}">${mm[1] ? ic("check") : ""}</button><div class="txt ${mm[1] ? "done" : ""}">${esc(mm[0])}</div></div>`).join("")}</div>
     <div class="row" style="margin-top:14px;justify-content:space-between">${ownerTag(p.owner)}<div class="row" style="gap:10px"><div class="bar" style="width:100px"><i style="width:${p.milestones.filter((x) => x[1]).length / p.milestones.length * 100}%"></i></div>${rowMenu("pri", p.id)}</div></div></div></div>`;
   const a = t.priorities.filter((p) => p.scope !== "individual"), b = t.priorities.filter((p) => p.scope === "individual");
   const addForm = S.ui.addPri ? `<div class="card" style="margin-bottom:18px"><div class="card-b"><form class="row" data-form="addPri" style="align-items:flex-end"><label class="field" style="flex:2;min-width:240px">Priority<input class="input" name="title" required placeholder="Done means what, by Dec 31?"></label><label class="field">Owner${ownerSel("owner", t.lead)}</label><label class="field" style="width:150px">Scope<select class="input" name="scope"><option value="${t.id === "lead" ? "company" : "team"}">${t.id === "lead" ? "Company" : "Team"}</option><option value="individual">Individual</option></select></label><label class="field" style="flex:2;min-width:220px">Milestones, comma separated<input class="input" name="ms" placeholder="Plan approved, Pilot done, Rolled out"></label><button class="btn primary">Add</button><button class="btn ghost" type="button" data-act="ui" data-k="addPri">Cancel</button></form></div></div>` : "";
-  return head(esc(S.labels.pri), `${esc(t.name)}, Q4 2026. Three to seven for the ${t.id === "lead" ? "company" : "team"}, a few for each seat. Ninety days, then they roll.`, `<button class="btn" data-act="ui" data-k="addPri">${ic("plus")} Add a priority</button>`)
-    + addForm + figs([{ v: t.priorities.filter((p) => p.status === "on").length, l: "on track", c: "good" }, { v: t.priorities.filter((p) => p.status === "off").length, l: "off track", c: "bad" }, { v: 98, l: "days left in the quarter" }])
+  return head(esc(S.labels.pri), `${esc(t.name)}, ${_QN()}. Three to seven for the ${t.id === "lead" ? "company" : "team"}, a few for each seat. Ninety days, then they roll.`, `<button class="btn" data-act="ui" data-k="addPri">${ic("plus")} Add a priority</button>`)
+    + addForm + figs([{ v: t.priorities.filter((p) => p.status === "on").length, l: "on track", c: "good" }, { v: t.priorities.filter((p) => p.status === "off").length, l: "off track", c: "bad" }, { v: _QDAYS(), l: "days left in the quarter" }])
     + `<h2 style="margin-bottom:12px">${t.id === "lead" ? "Company" : "Team"}</h2><div class="grid g3" style="margin-bottom:26px">${a.map(pc).join("")}</div>
     <h2 style="margin-bottom:12px">Individual</h2><div class="grid g3">${b.map(pc).join("")}</div>`;
 }
@@ -1758,7 +1770,7 @@ function renderVision() {
     </div><div class="card">
       ${blk("3-year picture, Dec 2029", `<p><b>Revenue</b> [target], <b>gross margin</b> [target], 97% same-day fill, four distribution centers, [team member count]</p><ul><li>Iowa City expansion full and turning</li><li>Fourth DC open in Ohio or Indiana</li><li>Cut-and-reel at every location</li><li>Every DC on the weekly meeting and its own numbers</li><li>A second-in-command in every seat</li></ul>`)}
       ${blk("1-year plan, Dec 2026", `<p><b>Revenue</b> [target], <b>profit</b> [target]</p><ol><li>Iowa City rack expansion stocked</li><li>Three new utility blanket agreements</li><li>Safety &amp; Compliance Manager hired</li><li>Warehouse overtime under 8%</li><li>Cut-and-reel live in Atlanta</li></ol>`)}
-      ${blk(S.labels.pri + ", Q4 2026", `<ol>${S.teams.lead.priorities.filter((p) => p.scope === "company").map((p) => `<li>${esc(p.title)} <span class="kbd">${first(p.owner)}</span></li>`).join("")}</ol>`)}
+      ${blk(S.labels.pri + ", " + _QN(), `<ol>${S.teams.lead.priorities.filter((p) => p.scope === "company").map((p) => `<li>${esc(p.title)} <span class="kbd">${first(p.owner)}</span></li>`).join("")}</ol>`)}
       ${blk("Long-term issues", `<ul>${S.teams.lead.issues.filter((i) => i.term === "long").map((i) => `<li>${esc(i.text)}</li>`).join("")}</ul>`)}
     </div></div>`;
 }
@@ -1898,7 +1910,7 @@ const ACT = {
   q11Rate(el) { const pr = S.q11.pairs.find((p) => p.id === S.q11.sel), k = el.dataset.kind, key = el.dataset.key; const bag = k === "values" ? pr.review.values : k === "roles" ? pr.review.roles : pr.review.pri; bag[key] = bag[key] === el.dataset.v ? null : el.dataset.v; if (k === "pri") S.order.forEach((id) => S.teams[id].priorities.forEach((p) => { if (p.title === key && p.status !== "done" && bag[key]) p.status = bag[key]; })); },
   q11Fit(el) { const f = S.fit[el.dataset.slot] || [1, 1, 1]; f[+el.dataset.i] = f[+el.dataset.i] ? 0 : 1; S.fit[el.dataset.slot] = f; },
   q11Draft() { toast("Draft saved"); },
-  q11Done() { const pr = S.q11.pairs.find((p) => p.id === S.q11.sel); pr.done = "Sep 24"; if (pr.review.share) { const R_ = P[S.holder[pr.report] || pr.report]; S.coach.docs.unshift({ id: uid(), name: `${S.labels.q11} summary, ${R_.name}, ${S.q11.quarter}`, type: "doc", by: S.holder[pr.leader] || pr.leader, date: "Sep 24, 2026", size: "4 KB", folder: "qs" }); } toast(pr.review.share ? "Complete. Summary shared with Rachel." : "Marked complete"); },
+  q11Done() { const pr = S.q11.pairs.find((p) => p.id === S.q11.sel); pr.done = _sd(0); if (pr.review.share) { const R_ = P[S.holder[pr.report] || pr.report]; S.coach.docs.unshift({ id: uid(), name: `${S.labels.q11} summary, ${R_.name}, ${S.q11.quarter}`, type: "doc", by: S.holder[pr.leader] || pr.leader, date: _sdy(0), size: "4 KB", folder: "qs" }); } toast(pr.review.share ? "Complete. Summary shared with Rachel." : "Marked complete"); },
   q11Reopen() { const pr = S.q11.pairs.find((p) => p.id === S.q11.sel); pr.done = null; },
   folder(el) { S.coach.view = el.dataset.f || null; },
   newFolder() { const n = prompt("Folder name"); if (!n) return false; S.coach.folders.push({ id: uid(), name: n }); toast(`Folder "${n}" created`); },
@@ -1908,10 +1920,10 @@ const ACT = {
   boardClear() { S.coach.board.strokes = []; S.coach.board.notes = []; },
   boardNote() { const b = S.coach.board; b.notes.push({ x: 40 + (b.notes.length * 36) % 400, y: 40 + (b.notes.length * 28) % 240, text: "Type here" }); },
   noteDel(el) { S.coach.board.notes.splice(+el.dataset.i, 1); },
-  boardSave() { const b = S.coach.board; const n = prompt("Name this whiteboard", "Quarterly session working board") || "Untitled whiteboard"; S.coach.docs.unshift({ id: uid(), name: n, type: "board", by: "mb", date: "Sep 24, 2026", size: "", folder: "wb" }); b.open = false; b.strokes = []; b.notes = []; toast("Whiteboard saved to the shared folder"); },
+  boardSave() { const b = S.coach.board; const n = prompt("Name this whiteboard", "Quarterly session working board") || "Untitled whiteboard"; S.coach.docs.unshift({ id: uid(), name: n, type: "board", by: "mb", date: _sdy(0), size: "", folder: "wb" }); b.open = false; b.strokes = []; b.notes = []; toast("Whiteboard saved to the shared folder"); },
   prepToggle() { S.coach.prep.open = !S.coach.prep.open; },
   draftRecap() { draftRecap(); practiceFlags.recap = !!T().meeting.rating; },
-  sendRecap() { const t = T(), m = t.meeting; if (!m.recap) return false; const to = t.members.map((id) => `${P[id].name.toLowerCase().replace(/[^a-z]+/g, ".")}@example.com`).join(","); location.href = `mailto:${to}?subject=${encodeURIComponent(`${t.name} recap, ${teamDateLong(t)}`)}&body=${encodeURIComponent(m.recap)}`; toast("Opening the recap in your mail app"); return false; },
+  sendRecap() { const t = T(), m = t.meeting; if (!m.recap) return false; const to = t.members.map((id) => `${P[id].name.toLowerCase().replace(/[^a-z]+/g, ".")}@example.com`).join(","); location.href = `mailto:${to}?subject=${encodeURIComponent(`${t.name} recap, ${longDate(todayD())}`)}&body=${encodeURIComponent(m.recap)}`; toast("Opening the recap in your mail app"); return false; },
   ms(el) { const p = T().priorities.find((x) => x.id === el.dataset.id); p.milestones[+el.dataset.i][1] = p.milestones[+el.dataset.i][1] ? 0 : 1; },
   seatToggle(el) { el.classList.toggle("open"); return false; },
   openCo(el) { if (el.dataset.n === S.company) { location.hash = "company"; return false; } toast(`Switching to ${el.dataset.n}`); return false; },
@@ -1934,7 +1946,7 @@ document.addEventListener("change", (e) => {
   if (e.target.matches("[data-num]")) { const [tm, nid] = e.target.dataset.num.split(":"); const n = S.teams[tm].numbers.find((x) => x.id === nid); const v = parseFloat(e.target.value); if (n && !isNaN(v)) { n.vals[12] = v; save(); render(); } }
   if (e.target.matches("[data-brand-logo]")) { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { S.brand.logo = rd.result; const im = new Image(); im.onload = () => { try { const c = document.createElement("canvas"); c.width = 64; c.height = 64; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 64, 64); const d = x.getImageData(0, 0, 64, 64).data; let n = 0, lum = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] > 80) { n++; lum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; } } S.brand.logoLight = n ? (lum / n) < 150 : false; } catch (err) {} save(); render(); toast(S.brand.logoLight ? "Logo loaded. It's dark, so it sits on a white tile." : "Logo loaded."); }; im.onerror = () => { save(); render(); }; im.src = rd.result; }; rd.readAsDataURL(f); }
   if (e.target.matches("[data-tour-auto]")) { S.tour.auto = e.target.checked; if (!S.tour.auto) clearTimeout(tourTimer); }
-  if (e.target.matches("[data-upload]")) { const fs = [...e.target.files]; fs.forEach((f) => S.coach.docs.unshift({ id: uid(), name: f.name, type: /pdf$/i.test(f.name) ? "pdf" : /xls|csv/i.test(f.name) ? "sheet" : "doc", by: "mb", date: "Sep 24, 2026", size: f.size > 1e6 ? (f.size / 1e6).toFixed(1) + " MB" : Math.round(f.size / 1e3) + " KB", folder: S.coach.view || "qs" })); toast(`${fs.length} file${fs.length === 1 ? "" : "s"} shared with Rachel`); render(); }
+  if (e.target.matches("[data-upload]")) { const fs = [...e.target.files]; fs.forEach((f) => S.coach.docs.unshift({ id: uid(), name: f.name, type: /pdf$/i.test(f.name) ? "pdf" : /xls|csv/i.test(f.name) ? "sheet" : "doc", by: "mb", date: _sdy(0), size: f.size > 1e6 ? (f.size / 1e6).toFixed(1) + " MB" : Math.round(f.size / 1e3) + " KB", folder: S.coach.view || "qs" })); toast(`${fs.length} file${fs.length === 1 ? "" : "s"} shared with Rachel`); render(); }
 });
 document.addEventListener("submit", (e) => {
   const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault(); const d = new FormData(f), t = T();
