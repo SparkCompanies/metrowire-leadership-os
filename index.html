@@ -1011,6 +1011,28 @@ td.thisweek .input{border-radius:999px; font-weight:700; text-align:center}
 @media (max-width:820px){ .page-head.banner{flex-direction:column; align-items:flex-start; padding:20px} .page{padding:14px 16px 40px} .mynum{grid-template-columns:1fr auto} .mynum .spark2{display:none} }
 @media print{ .pulse-h{display:none} }
 
+
+/* ---------- v32: integrations page, shared to-dos ---------- */
+.integ-g{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin-bottom:8px}
+.integ-c{display:flex; flex-direction:column; gap:10px; padding:16px 18px; border-radius:16px; background:var(--surface); border:1px solid var(--line-2); box-shadow:var(--e1), var(--hl); border-top:3px solid var(--navy)}
+.integ-c.s-live{border-top-color:var(--good)} .integ-c.s-review{border-top-color:var(--warn)} .integ-c.s-later{border-top-color:var(--line); opacity:.86}
+.ic-h{display:flex; align-items:center; gap:10px}
+.ic-h b{flex:1; font-family:var(--display); font-size:14.5px; color:var(--ink); line-height:1.2}
+.ic-ic{flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:var(--navy); background:color-mix(in srgb, var(--navy) 10%, var(--surface))}
+.ic-ic svg{width:17px; height:17px}
+.integ-c p{font-size:13px; line-height:1.5; color:var(--body); flex:1}
+.ic-need{padding:9px 11px; border-radius:10px; font-size:12px; line-height:1.4; color:var(--body); background:var(--surface-2)}
+.ic-need span{display:block; font-size:10.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+.tag.good{background:var(--good-soft); color:var(--good)} .tag.warn{background:var(--warn-soft); color:var(--warn)}
+.integ-steps{margin:0; padding-left:20px; display:grid; gap:8px; font-size:13.5px; color:var(--body)}
+.owner.co{opacity:.9} .owner.co .av{background:var(--surface-2); border:1px dashed var(--line)}
+.rem-b{flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; color:var(--muted); border:1px solid var(--line-2); background:var(--surface)}
+.rem-b:hover{color:var(--navy); border-color:var(--navy)}
+.rem-b svg{width:14px; height:14px}
+.item .owner{flex:none}
+.rem-on{color:var(--good); font-weight:600}
+form.solve select[name=co]{max-width:170px}
+
 </style>
 </head>
 <body>
@@ -1305,6 +1327,7 @@ S.holder = Object.fromEntries(people.map((p) => [p.id, p.id]));
 S.fit = { lc: [1, 1, 0], bt: [1, 1, 0], ra: [1, 1, 0] };
 S.brand = { product: "Leadership OS", logo: "", logoLight: false, primary: "#1F3280", accent: "#C4702A", font: "century", powered: true, pinHash: "" };
 S.openSeats = {};
+try { S.teams.lead.todos[3].co = ["pr"]; S.teams.lead.todos[5].co = ["af"]; } catch (e) {}
 S.extraSeats = [{ id: "x1", title: "Safety & Compliance Manager", parent: "to", roles: ["OSHA and DOT compliance", "Incident reviews", "Safety training"] }, { id: "x2", title: "Counter Sales Rep, Atlanta", parent: "lc", open: true, roles: ["Will-call counter", "Inbound orders", "Second shift"] }];
 S.personal = [];
 S.weekOffset = 0; S.extraPeople = [];
@@ -1374,7 +1397,7 @@ const teamDue = (t) => shortDate(addDays(teamDate(t), 7));
 const reseedDues = () => S.order.forEach((id) => S.teams[id].todos.forEach((x) => { if (!x.fromMeeting && /^(Sep|Aug) /.test(x.due || "")) x.due = shortDate(teamDate(S.teams[id])); }));
 const weekOfLabel = () => `Week of ${shortDate(weekStart())}, ${weekStart().getFullYear()}`;
 /* ---------------- persistence (per browser) ---------------- */
-const SAVE_KEY = "mwc-los-demo-v15";
+const SAVE_KEY = "mwc-los-demo-v16";
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ S }, (k, v) => v instanceof Set ? { __set: [...v] } : v)); } catch (e) {} }
 function load() {
   try { const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
@@ -1574,9 +1597,9 @@ const NAV = [
   ["home", "Home"],
   ["grp", "This week"], ["meet", "meet"], ["num", "num"], ["pri", "pri"], ["todo", "todo"], ["issue", "issue"], ["head", "head"],
   ["grp", "Company"], ["company", "All teams"], ["vision", "vision"], ["roles", "roles"], ["q11", "q11"], ["coach", "Coach tools"],
-  ["grp", "Practice"], ["console", "Implementer console"], ["settings", "Settings"],
+  ["grp", "Practice"], ["console", "Implementer console"], ["integrations", "Integrations"], ["settings", "Settings"],
 ];
-const ICONS = { home: "home", meet: "meet", num: "num", pri: "pri", todo: "todo", issue: "issue", head: "head", company: "company", vision: "vision", roles: "roles", coach: "whistle", q11: "q11", console: "console", settings: "set" };
+const ICONS = { home: "home", meet: "meet", num: "num", pri: "pri", todo: "todo", issue: "issue", head: "head", company: "company", vision: "vision", roles: "roles", coach: "whistle", q11: "q11", console: "console", integrations: "bolt", settings: "set" };
 
 /* ---------- access levels (v30) ---------- */
 const VIEWS = { lead: ["Senior leadership", "Sees every team, every number, fit ratings, and settings."], dept: ["Department leader", "Sees their own team, the plan, and fit ratings for their direct reports only."], member: ["Team member", "Sees their own to-dos, their team's meeting and numbers, and the plan. No ratings, no other teams."], coach: ["Outside coach", "Sees what leadership shares: meetings, the plan, and coach tools. Access can be switched off at any time."] };
@@ -1607,7 +1630,7 @@ function renderNav() {
   $("#team-name").textContent = `${t.members.length} seats, ${t.day}s ${t.time}`;
 }
 function renderTop() {
-  const titles = { home: "Home", console: "Implementer console", settings: "Settings", company: "All teams", coach: "Coach tools" };
+  const titles = { home: "Home", console: "Implementer console", settings: "Settings", company: "All teams", coach: "Coach tools", integrations: "Integrations" };
   const t = S.labels[S.route] || titles[S.route] || "";
   const scope = S.route === "console" ? `<b>Rachel Kim, Business coach</b>` : TEAM_ROUTES.includes(S.route) ? `<b>${esc(S.company)}</b><span class="sep"></span><span class="team-c">${esc(T().name)}</span>` : `<b>${esc(S.company)}</b>`;
   $("#crumb").innerHTML = `${scope}<span class="sep"></span><span>${esc(t)}</span>`;
@@ -1620,7 +1643,7 @@ function renderTop() {
 function render() {
   applyBrand(); renderNav(); renderTop();
   $("#app").classList.toggle("presenting", presenting());
-  const R = { home: renderHome, meet: renderMeet, num: renderNumbers, pri: renderPriorities, issue: renderIssues, todo: renderTodos, head: renderHeadlines, company: renderCompany, vision: renderVision, roles: renderRoles, q11: renderQ11, coach: renderCoach, console: renderConsole, settings: renderSettings };
+  const R = { home: renderHome, meet: renderMeet, num: renderNumbers, pri: renderPriorities, issue: renderIssues, todo: renderTodos, head: renderHeadlines, company: renderCompany, vision: renderVision, roles: renderRoles, q11: renderQ11, coach: renderCoach, integrations: renderIntegrations, console: renderConsole, settings: renderSettings };
   if (viewTeams().length === 1 && S.teamId !== viewTeams()[0]) { S.teamId = viewTeams()[0]; renderNav(); renderTop(); }
   $("#page").innerHTML = (viewAs() !== "lead" ? `<div class="va-bar">${ic("lock")}<span>Previewing as <b>${VIEWS[viewAs()][0]}</b>. ${VIEWS[viewAs()][1]}</span></div>` : "") + (!canRoute(S.route) ? renderRestricted() : (R[S.route] || renderHome)() + (S.route === "settings" ? accessCard() : ""));
   if (S.route === "coach" && S.coach.board.open) mountBoard();
@@ -1762,7 +1785,7 @@ function segHeadlines() {
     <div class="card" style="grid-column:1/-1"><div class="card-b"><form class="row" data-form="addHl"><select class="input" name="kind" style="width:160px"><option value="customer">Customer</option><option value="team">Team member</option></select><select class="input" name="good" style="width:110px"><option value="1">Good</option><option value="0">Bad</option></select><input class="input" name="text" placeholder="Add a headline" style="flex:1;min-width:200px" required><button class="btn">${ic("plus")} Add</button></form></div></div></div>`;
 }
 const todoItem = (x) => `<div class="item hasm"><button class="check ${x.done ? "on" : ""}" data-act="toggleTodo" data-id="${x.id}" aria-label="Mark done">${x.done ? ic("check") : ""}</button>
-  <div class="txt ${x.done ? "done" : ""}"><div>${esc(x.text)}</div><div class="meta">Due ${esc(x.due)}${x.fromMeeting ? ", added this meeting" : ""}${x.carried ? ", carried over" : ""}</div></div>${ownerTag(x.owner)}${rowMenu("todo", x.id)}</div>`;
+  <div class="txt ${x.done ? "done" : ""}"><div>${esc(x.text)}</div><div class="meta">Due ${esc(x.due)}${x.fromMeeting ? ", added this meeting" : ""}${x.carried ? ", carried over" : ""}${x.reminded ? `, <span class="rem-on">reminder set</span>` : ""}</div></div>${ownerTag(x.owner)}${(x.co || []).filter((c) => P[c]).map((c) => `<span class="owner co" title="Shared with ${esc(P[c].name)}"><span class="av">${initials(P[c].name)}</span>${esc(first(c))}</span>`).join("")}${x.done ? "" : `<button class="rem-b" data-act="todoRemind" data-id="${x.id}" title="Put a reminder on the calendar for everyone on this to-do">${ic("cal")}</button>`}${rowMenu("todo", x.id)}</div>`;
 function segTodos() {
   const t = T(), lw = t.todos.filter((x) => !x.fromMeeting), d = lw.filter((x) => x.done).length, pct = lw.length ? Math.round(d / lw.length * 100) : 0;
   return figs([{ v: pct, s: "%", l: "done this week", c: pct >= 90 ? "good" : "warn", d: `${d} of ${lw.length}. Target is 90%.` }, { v: lw.length - d, l: "carrying over", d: "Not done twice becomes an issue." }, { v: t.history.length ? Math.round(t.history.reduce((a, b) => a + b) / t.history.length) : 0, s: "%", l: "8-week average" }])
@@ -1777,7 +1800,7 @@ function segIssues() {
       <button class="btn sm ${i.solving ? "primary" : ""}" data-act="solving" data-id="${i.id}">Solve</button>
       ${t.id !== "lead" && !i.escalated ? `<button class="btn sm ghost" data-act="escalate" data-id="${i.id}" title="Send this issue to the leadership team's list">${ic("up")} Send up</button>` : ""}
       <button class="btn sm ghost" data-act="park" data-id="${i.id}" title="Move to long-term">Park</button></div>
-      ${i.solving ? `<form class="solve" data-form="solve" data-id="${i.id}"><input class="input" name="text" placeholder="The to-do that solves it, due next ${esc(t.day)}" required autofocus>${ownerSel("owner", t.members.includes(i.owner) ? i.owner : t.lead)}<button class="btn primary sm">Add to-do and close</button></form>` : ""}</div>`).join("") || `<div class="empty">Every issue is solved. Say that out loud.</div>`}</div>
+      ${i.solving ? `<form class="solve" data-form="solve" data-id="${i.id}"><input class="input" name="text" placeholder="The to-do that solves it, due next ${esc(t.day)}" required autofocus>${ownerSel("owner", t.members.includes(i.owner) ? i.owner : t.lead)}<select class="input" name="co" title="Share this to-do with a second person"><option value="">No co-owner</option>${t.members.map((id) => `<option value="${id}">+ ${esc(P[id].name)}</option>`).join("")}</select><button class="btn primary sm">Add to-do and close</button></form>` : ""}</div>`).join("") || `<div class="empty">Every issue is solved. Say that out loud.</div>`}</div>
     ${solved.length ? `<div class="card-h" style="padding-top:0"><h2 style="font-size:15px">Solved today</h2><span class="kbd">${solved.length}</span></div><div class="card-b list" style="padding-top:8px">${solved.map((i) => `<div class="item"><span class="tag good">Solved</span><div class="txt done">${esc(i.text)}</div></div>`).join("")}</div>` : ""}
     <div class="card-b" style="border-top:1px solid var(--line-2)"><form class="row" data-form="addIssue"><input class="input" name="text" placeholder="Add an issue" style="flex:1;min-width:220px" required>${ownerSel("owner", t.lead, "width:190px")}<button class="btn">${ic("plus")} Add</button></form></div></div>`;
 }
@@ -1817,6 +1840,7 @@ const _icsT = (d) => _loc(d).replace(/[-:]/g, "");
 function atTime(day, time) { const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(time || "9:00 AM") || [0, 9, 0, "AM"]; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; const d = new Date(day); d.setHours(h, +m[2], 0, 0); return d; }
 function calEvent(kind, id) {
   if (kind === "coach") { const c = S.coach.next, d = _D(c.n || 21); return { subject: `${c.what} with ${S.coach.name || "your coach"}`, start: atTime(d, "8:30 AM"), mins: 480, body: `${c.what}. Session prep and notes live in ${S.brand.product}, Coach tools.`, loc: c.where || "", weekly: false }; }
+  if (kind === "todo") { const tm = T(), x = tm.todos.find((z) => z.id === id), nextM = atTime(teamDate(tm), tm.time), mt = nextM < new Date() ? addDays(nextM, 7) : nextM, who = [x.owner, ...(x.co || [])].map((c) => P[c].name).join(" and "); return { subject: `To-do due: ${x.text}`, start: atTime(addDays(mt, -1), "9:00 AM"), mins: 15, body: `${who}: this to-do is due before the ${tm.name} meeting on ${longDate(mt)}. Mark it done in ${S.brand.product}: ${location.href.split("#")[0]}#todo`, loc: "", weekly: false }; }
   const t = S.teams[id]; let st = atTime(teamDate(t), t.time); if (st < new Date() && !(t.meeting.started && !t.meeting.finished)) st = addDays(st, 7);
   return { subject: `${t.name}: ${S.labels.meet}`, start: st, mins: 90, body: `${S.labels.meet} for ${t.name}. Led by ${P[t.lead].name}. Same day, same time, 90 minutes. Open it in ${S.brand.product}: ${location.href.split("#")[0]}#meet`, loc: "Microsoft Teams / conference room", weekly: true, day: ["MO", "TU", "WE", "TH", "FR"][t.dayIdx] };
 }
@@ -2028,7 +2052,7 @@ function renderIssues() {
 function renderTodos() {
   const t = T();
   const dn = t.todos.filter((x) => x.done).length, avg = Math.round(t.history.reduce((a, b) => a + b, 0) / t.history.length);
-  return head(esc(S.labels.todo), `${esc(t.name)}. Seven-day commitments. Done or not done, no partial credit.`)
+  return head(esc(S.labels.todo), `${esc(t.name)}. Seven-day commitments. Done or not done, no partial credit.`, `<button class="btn" data-act="todoRemindAll">${ic("cal")} Remind everyone with an open to-do</button>`)
     + figs([{ v: dn, s: "/" + t.todos.length, l: "done this week", c: pctOf(dn, t.todos.length) >= 90 ? "good" : "", g: ring(pctOf(dn, t.todos.length), "var(--good)") }, { v: t.todos.length - dn, l: "still open", c: t.todos.length - dn ? "warn" : "good" }, { v: avg + "%", l: "eight-week average", c: avg >= 90 ? "good" : "", g: spark(t.history, "var(--navy)", 120, 40, 90) }, { v: t.history.filter((v) => v >= 90).length, s: "/8", l: "weeks at 90% or better" }])
     + `<div class="grid g2">${card("This week", `<div class="list">${t.todos.map(todoItem).join("")}</div>`, `${t.todos.filter((x) => x.done).length} of ${t.todos.length} done`)}
     ${card("Completion rate, last eight weeks", `<svg viewBox="0 0 320 140" style="width:100%;height:auto" aria-label="Completion rate chart"><line x1="0" y1="${140 - .9 * 120}" x2="320" y2="${140 - .9 * 120}" stroke="var(--acc)" stroke-dasharray="3 4"/>
@@ -2072,6 +2096,27 @@ function renderRoles() {
     + `<div class="tree"><div class="lead-pair">${seat("dw", "top")}<div class="vline"></div>${seat("mb", "top")}</div>
       <div class="branch">${col("lc", ["cn", "sp", "bt"])}${col("to", ["af", "dh", "ra"])}${col("pr", ["nw"])}${col("jr", ["ko"])}</div></div>`;
 }
+
+/* ---------- integrations (v32) ---------- */
+const INTEG = [
+  { n: "Outlook calendar invites", g: "Microsoft 365", s: "live", d: "Add any meeting, the full weekly rhythm, or a to-do reminder to Outlook. Works today from every Add to Outlook button.", need: "Nothing. Already on." },
+  { n: "Microsoft sign-in (SSO)", g: "Microsoft 365", s: "setup", d: "People sign in with their work account. Access level follows the person, and access ends when IT disables the account.", need: "Your IT approves one app registration in Entra ID." },
+  { n: "Microsoft To Do and Planner", g: "Microsoft 365", s: "setup", d: "A to-do assigned in a meeting shows up in the owner's Microsoft To Do with its due date. Checking it off in either place updates both.", need: "Tasks permission on the same app registration." },
+  { n: "Emailed recaps and reminders", g: "Microsoft 365", s: "setup", d: "The meeting recap and due-date reminders go out by email. Owners can reply Done to close a to-do without opening the app.", need: "A send-from mailbox, for example leadership@yourcompany.com." },
+  { n: "Teams meetings and transcripts", g: "Microsoft 365", s: "setup", d: "Each weekly meeting carries its Teams link. Recordings and transcripts attach to the meeting so the recap can pull action items.", need: "Teams transcription turned on, and transcript permission approved by IT." },
+  { n: "Spreadsheet and SharePoint import", g: "Data in", s: "setup", d: "Weekly numbers load from an Excel or CSV file in SharePoint, so HR and phone-system reports do not get retyped.", need: "A shared folder and one column layout per report." },
+  { n: "Power BI", g: "Data in", s: "review", d: "Selected measures from your existing Power BI reports feed the weekly numbers. Your reports stay where they are.", need: "A review of how your workspace is licensed and which measures to expose." },
+  { n: "Fireflies notetaker", g: "Meeting notes", s: "review", d: "Notes and action items from Fireflies flow into the recap and become to-dos.", need: "A review of the Fireflies API and your plan level." },
+  { n: "Microsoft Copilot", g: "Meeting notes", s: "review", d: "Copilot meeting summaries attach to the recap as an alternative to Fireflies.", need: "Copilot licenses for the people who run meetings." },
+  { n: "HRIS", g: "Data in", s: "later", d: "Headcount, turnover, and open-seat data straight from your HR system.", need: "Depends on the HRIS you select." },
+  { n: "Google Workspace", g: "Alternative", s: "later", d: "Google Calendar, Gmail, and Google sign-in for companies that run on Google instead of Microsoft.", need: "Only if you move off Microsoft 365." },
+];
+const INTEG_S = { live: ["Live now", "good"], setup: ["Included at setup", "acc"], review: ["Needs IT review", "warn"], later: ["Later phase", "gray"] };
+function renderIntegrations() { const cnt = (s) => INTEG.filter((x) => x.s === s).length;
+  return head("Integrations", "What connects to the systems you already run, and where each connection stands. Nothing here is switched on until your IT team approves it.")
+    + figs([{ v: cnt("live"), l: "live now", c: "good" }, { v: cnt("setup"), l: "included at setup" }, { v: cnt("review"), l: "need an IT review", c: "warn" }, { v: cnt("later"), l: "later phase" }])
+    + ["Microsoft 365", "Data in", "Meeting notes", "Alternative"].map((g) => `<div class="pulse-h"><b>${g}</b></div><div class="integ-g">${INTEG.filter((x) => x.g === g).map((x) => `<div class="integ-c s-${x.s}"><div class="ic-h"><span class="ic-ic">${ic(x.g === "Data in" ? "num" : x.g === "Meeting notes" ? "note" : x.n.includes("sign-in") ? "lock" : x.n.includes("mail") || x.n.includes("Email") ? "mail" : x.n.includes("To Do") ? "todo" : x.n.includes("Teams") ? "meet" : "cal")}</span><b>${x.n}</b><span class="tag ${INTEG_S[x.s][1]}">${INTEG_S[x.s][0]}</span></div><p>${x.d}</p><div class="ic-need"><span>What we need</span>${x.need}</div></div>`).join("")}</div>`).join("")
+    + `<div class="card" style="margin-top:18px"><div class="card-h"><h2>How a connection gets turned on</h2></div><div class="card-b"><ol class="integ-steps"><li><b>Scope.</b> You pick the connections you want at launch.</li><li><b>IT review.</b> Your IT team and Spark's agree on permissions and sign-in. Spark asks for the least access each connection needs.</li><li><b>Test.</b> Each connection is proven with your leadership team before anyone else sees it.</li><li><b>Go live.</b> Connections are switched on one at a time, and each can be switched off without losing your data.</li></ol></div></div>`; }
 function renderConsole() {
   const health = (c) => Math.round(c.rating * 4 + c.todo * .25 + c.num * .2 + c.pri * .15);
   const rows = [...S.console].sort((a, b) => health(a) - health(b));
@@ -2172,6 +2217,8 @@ const ACT = {
   homePri(el) { const p = S.teams[el.dataset.team].priorities.find((x) => x.id === el.dataset.id); if (p) p.status = el.dataset.s; },
   signout() { if (S.tour.on) tourStop(); try { localStorage.removeItem(AUTH_KEY); } catch (e) {} people.forEach((p) => { if (p.orig) { p.name = p.orig; delete p.orig; } }); S.userSeat = null; lock(); return false; },
   ui(el) { S.ui[el.dataset.k] = !S.ui[el.dataset.k]; if (el.dataset.k === "editRoles") S.ui.editSeat = null; },
+  todoRemind(el) { const x = T().todos.find((z) => z.id === el.dataset.id); if (!x) return false; x.reminded = true; window.open(outlookUrl(calEvent("todo", x.id)), "_blank", "noopener"); toast("Reminder opened in Outlook for the day before the meeting"); },
+  todoRemindAll() { const open = T().todos.filter((x) => !x.done); if (!open.length) { toast("Nothing open to remind on"); return false; } open.forEach((x) => { x.reminded = true; }); icsDownload("to-do-reminders.ics", open.map((x) => calEvent("todo", x.id))); },
   calOutlook(el) { window.open(outlookUrl(calEvent(el.dataset.k, el.dataset.id)), "_blank", "noopener"); toast("Opening Outlook with the meeting filled in"); return false; },
   calIcs(el) { if (el.dataset.k === "all") icsDownload("weekly-meetings.ics", S.order.map((id) => calEvent("team", id))); else { const e = calEvent(el.dataset.k, el.dataset.id); icsDownload(e.subject.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".ics", [e]); } return false; },
   editSeat(el) { S.ui.editSeat = el.dataset.id || null; },
@@ -2238,7 +2285,7 @@ document.addEventListener("submit", (e) => {
   const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault(); const d = new FormData(f), t = T();
   if (f.dataset.form === "solve") {
     const i = t.issues.find((x) => x.id === f.dataset.id); i.solved = true; i.solving = false; const r0 = i.rank; i.rank = 0; if (r0) t.issues.forEach((x) => { if (x.rank > r0) x.rank--; });
-    t.todos.push({ id: uid(), text: d.get("text"), owner: d.get("owner"), due: teamDue(t), done: false, fromMeeting: true }); t.meeting.recap = null; practiceFlags.solved = true; toast("Issue solved. To-do added for " + first(d.get("owner")));
+    t.todos.push({ id: uid(), text: d.get("text"), owner: d.get("owner"), co: d.get("co") && d.get("co") !== d.get("owner") ? [d.get("co")] : [], due: teamDue(t), done: false, fromMeeting: true }); t.meeting.recap = null; practiceFlags.solved = true; toast("Issue solved. To-do added for " + first(d.get("owner")));
   } else if (f.dataset.form === "addIssue") addIssue(d.get("text"), d.get("owner"));
   else if (f.dataset.form === "addPerson") { const p = { id: uid(), name: d.get("name").trim(), seat: d.get("seat").trim() }; if (!p.name) return; people.push(p); P[p.id] = p; S.extraPeople.push(p); S.seats[p.id] = []; S.seatTitles[p.id] = p.seat; S.holder[p.id] = p.id; toast(`${p.name} added`); }
   else if (f.dataset.form === "brand") { const B = S.brand; S.company = d.get("company").trim() || S.company; B.product = d.get("product").trim() || B.product; B.primary = d.get("primary"); B.accent = d.get("accent"); B.font = d.get("font"); B.logoLight = !!d.get("logoLight"); B.powered = !!d.get("powered"); S.console[0].name = S.company;
