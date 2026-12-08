@@ -890,6 +890,34 @@ body{background:linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--b
   .seat{break-inside:avoid}
 }
 
+
+/* ---------- v30: access levels, current / future chart ---------- */
+.viewas{display:inline-flex; align-items:center; gap:6px; padding:4px 6px 4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); font-size:12px; color:var(--muted)}
+.viewas svg{width:13px; height:13px}
+.viewas select{border:0; background:transparent; font:inherit; font-weight:700; color:var(--ink); padding:2px 4px; cursor:pointer}
+.viewas.on{border-color:var(--acc); background:color-mix(in srgb, var(--acc) 12%, var(--surface))}
+.va-bar{display:flex; align-items:center; gap:10px; margin-bottom:16px; padding:10px 14px; border-radius:12px; font-size:13px; color:var(--body); border:1px dashed var(--acc); background:color-mix(in srgb, var(--acc) 9%, var(--surface))}
+.va-bar svg{width:16px; height:16px; color:var(--acc); flex:none}
+.locktag{display:flex; align-items:center; gap:6px; margin-top:10px; font-size:11px; color:var(--muted)}
+.locktag svg{width:12px; height:12px}
+.restricted .card-b{text-align:center; padding:56px 24px}
+.restricted h2{margin:12px 0 6px; font-family:var(--display)}
+.restricted p{max-width:520px; margin:0 auto 18px; color:var(--body)}
+.rs-ic{display:inline-grid; place-items:center; width:54px; height:54px; border-radius:50%; background:color-mix(in srgb, var(--navy) 10%, var(--surface)); color:var(--navy)}
+.rs-ic svg{width:24px; height:24px}
+.acc-t{width:100%; border-collapse:collapse; font-size:13px}
+.acc-t th,.acc-t td{padding:9px 10px; border-bottom:1px solid var(--line-2); text-align:center}
+.acc-t tbody th{text-align:left; font-weight:500; color:var(--body)}
+.acc-t thead th{font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.acc-t td.y svg{width:16px; height:16px; color:var(--good)}
+.acc-t td.n{color:var(--muted)} .acc-t td.p{font-size:11.5px; font-weight:600; color:var(--warn)}
+.acc-sw{display:grid; gap:8px; margin-top:14px; font-size:13px; color:var(--body)}
+.acc-sw label{display:flex; gap:8px; align-items:flex-start}
+.seg2{display:inline-flex; padding:3px; border-radius:999px; background:var(--line-2); margin-right:8px}
+.seg2 button{padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:600; color:var(--muted)}
+.seg2 button.on{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+@media print{ .viewas,.va-bar,.seg2{display:none!important} }
+
 </style>
 </head>
 <body>
@@ -906,7 +934,7 @@ body{background:linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--b
   <symbol id="ic-console" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
   <symbol id="ic-set" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
-  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="ic-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -1184,7 +1212,7 @@ S.holder = Object.fromEntries(people.map((p) => [p.id, p.id]));
 S.fit = { lc: [1, 1, 0], bt: [1, 1, 0], ra: [1, 1, 0] };
 S.brand = { product: "Leadership OS", logo: "", logoLight: false, primary: "#1F3280", accent: "#C4702A", font: "century", powered: true, pinHash: "" };
 S.openSeats = {};
-S.extraSeats = [{ id: "x1", title: "Safety & Compliance Manager", parent: "to", roles: ["OSHA and DOT compliance", "Incident reviews", "Safety training"] }, { id: "x2", title: "Counter Sales Rep, Atlanta", parent: "lc", roles: ["Will-call counter", "Inbound orders", "Second shift"] }];
+S.extraSeats = [{ id: "x1", title: "Safety & Compliance Manager", parent: "to", roles: ["OSHA and DOT compliance", "Incident reviews", "Safety training"] }, { id: "x2", title: "Counter Sales Rep, Atlanta", parent: "lc", open: true, roles: ["Will-call counter", "Inbound orders", "Second shift"] }];
 S.personal = [];
 S.weekOffset = 0; S.extraPeople = [];
 S.tour = { on: false, i: 0, auto: true, muted: false, done: false };
@@ -1253,7 +1281,7 @@ const teamDue = (t) => shortDate(addDays(teamDate(t), 7));
 const reseedDues = () => S.order.forEach((id) => S.teams[id].todos.forEach((x) => { if (!x.fromMeeting && /^(Sep|Aug) /.test(x.due || "")) x.due = shortDate(teamDate(S.teams[id])); }));
 const weekOfLabel = () => `Week of ${shortDate(weekStart())}, ${weekStart().getFullYear()}`;
 /* ---------------- persistence (per browser) ---------------- */
-const SAVE_KEY = "mwc-los-demo-v13";
+const SAVE_KEY = "mwc-los-demo-v15";
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ S }, (k, v) => v instanceof Set ? { __set: [...v] } : v)); } catch (e) {} }
 function load() {
   try { const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
@@ -1456,12 +1484,31 @@ const NAV = [
   ["grp", "Practice"], ["console", "Implementer console"], ["settings", "Settings"],
 ];
 const ICONS = { home: "home", meet: "meet", num: "num", pri: "pri", todo: "todo", issue: "issue", head: "head", company: "company", vision: "vision", roles: "roles", coach: "whistle", q11: "q11", console: "console", settings: "set" };
+
+/* ---------- access levels (v30) ---------- */
+const VIEWS = { lead: ["Senior leadership", "Sees every team, every number, fit ratings, and settings."], dept: ["Department leader", "Sees their own team, the plan, and fit ratings for their direct reports only."], member: ["Team member", "Sees their own to-dos, their team's meeting and numbers, and the plan. No ratings, no other teams."], coach: ["Outside coach", "Sees what leadership shares: meetings, the plan, and coach tools. Access can be switched off at any time."] };
+const VIEW_ROUTES = { lead: null, dept: ["home", "meet", "num", "pri", "todo", "issue", "head", "vision", "roles", "q11"], member: ["home", "meet", "num", "pri", "todo", "issue", "head", "vision", "roles"], coach: ["home", "meet", "num", "pri", "todo", "issue", "head", "company", "vision", "roles", "coach", "console"] };
+const viewAs = () => (S.ui && S.ui.viewAs) || "lead";
+const acc0 = () => (S.access = S.access || { coachOn: true, coachFit: false });
+const canRoute = (r) => { const v = viewAs(); if (v === "coach" && !acc0().coachOn) return r === "home"; return !VIEW_ROUTES[v] || VIEW_ROUTES[v].includes(r); };
+const HOME_TEAM = "ops", MY_REPORTS = ["af", "dh", "ra"];
+const viewTeams = () => (["dept", "member"].includes(viewAs()) && S.teams[HOME_TEAM] ? [HOME_TEAM] : S.order);
+const fitOK = (slot) => { const v = viewAs(); return v === "lead" || (v === "coach" && acc0().coachFit) || (v === "dept" && MY_REPORTS.includes(slot)); };
+const lockTag = `<div class="locktag">${ic("lock")} Fit ratings: leadership only</div>`;
+function renderRestricted() { const v = viewAs(); return `<div class="card restricted"><div class="card-b"><span class="rs-ic">${ic("lock")}</span><h2>${v === "coach" && !acc0().coachOn ? "Coach access is switched off" : "This page is restricted"}</h2><p>You are viewing as <b>${VIEWS[v][0]}</b>. ${VIEWS[v][1]}</p><a class="btn primary" href="#home">Back to Home</a></div></div>`; }
+function accessCard() { const a = acc0(), rows = [["Own to-dos, priorities and numbers", 1, 1, 1, 0], ["Own team's meeting, numbers and issues", 1, 1, 1, 1], ["Vision and plan", 1, 1, 1, 1], ["Roles chart (seats and roles)", 1, 1, 1, 1], ["Fit ratings (gets it, wants it, capacity)", 1, "Direct reports", 0, a.coachFit ? 1 : 0], ["Other teams and All teams view", 1, 0, 0, 1], ["Quarterly Conversation", 1, "Direct reports", 0, 0], ["Coach tools", 1, 0, 0, 1], ["Branding, labels and settings", 1, 0, 0, 0]];
+  const cell = (x) => x === 1 ? `<td class="y">${ic("check")}</td>` : x === 0 ? `<td class="n">&ndash;</td>` : `<td class="p">${x}</td>`;
+  return `<div class="card" style="margin-top:18px"><div class="card-h"><h2>Access levels</h2><span class="hint">Who sees what. Preview any level with "View as" in the top bar.</span></div><div class="card-b"><table class="acc-t"><thead><tr><th></th><th>Senior leadership</th><th>Department leader</th><th>Team member</th><th>Outside coach</th></tr></thead><tbody>${rows.map((r) => `<tr><th>${r[0]}</th>${r.slice(1).map(cell).join("")}</tr>`).join("")}</tbody></table>
+  <div class="acc-sw"><label><input type="checkbox" data-access="coachOn" ${a.coachOn ? "checked" : ""}> <b>Coach access is on.</b> Switch it off and the coach is locked out. Your history stays.</label><label><input type="checkbox" data-access="coachFit" ${a.coachFit ? "checked" : ""}> <b>Share fit ratings with the coach.</b> Off by default.</label></div>
+  <p class="hint" style="margin-top:10px">In production, each person signs in with their Microsoft 365 account and gets their level automatically. Levels are set per person by your administrator.</p></div></div>`; }
+document.addEventListener("change", (e) => { const t = e.target; if (t.matches && t.matches("[data-viewas]")) { S.ui.viewAs = t.value; if (viewTeams().length === 1) S.teamId = viewTeams()[0]; if (!canRoute(S.route)) { S.route = "home"; location.hash = "home"; } toast(`Viewing as ${VIEWS[t.value][0]}`); render(); } else if (t.matches && t.matches("[data-access]")) { acc0()[t.dataset.access] = t.checked; render(); } });
+
 const TEAM_ROUTES = ["meet", "num", "pri", "todo", "issue", "head"];
 const presenting = () => S.route === "meet" && T().meeting.started;
 function renderNav() {
   const t = T();
-  $("#team-switch").innerHTML = `<label class="tsw"><span class="tsw-l">Team</span><select data-team>${S.order.map((id) => `<option value="${id}" ${id === S.teamId ? "selected" : ""}>${esc(S.teams[id].name)}</option>`).join("")}</select>${ic("chev", "i chev")}</label>`;
-  $("#nav").innerHTML = NAV.map(([k, v]) => k === "grp" ? `<div class="grp">${v}</div>` : `<a href="#${k}" class="${S.route === k ? "on" : ""}">${ic(ICONS[k])}<span>${esc(S.labels[v] || v)}</span>${TEAM_ROUTES.includes(k) && S.teams[S.order.find((id) => S.teams[id].meeting.started && !S.teams[id].meeting.finished) || ""]?.id === S.teamId && k === "meet" ? `<i class="live-dot"></i>` : ""}</a>`).join("");
+  $("#team-switch").innerHTML = `<label class="tsw"><span class="tsw-l">Team</span><select data-team>${viewTeams().map((id) => `<option value="${id}" ${id === S.teamId ? "selected" : ""}>${esc(S.teams[id].name)}</option>`).join("")}</select>${ic("chev", "i chev")}</label>`;
+  $("#nav").innerHTML = NAV.filter(([k], i, arr) => k === "grp" ? arr.slice(i + 1).findIndex(([x]) => x === "grp") !== 0 && arr.slice(i + 1, (arr.slice(i + 1).findIndex(([x]) => x === "grp") + 1 || arr.length) + i).some(([x]) => x !== "grp" && canRoute(x)) : canRoute(k)).map(([k, v]) => k === "grp" ? `<div class="grp">${v}</div>` : `<a href="#${k}" class="${S.route === k ? "on" : ""}">${ic(ICONS[k])}<span>${esc(S.labels[v] || v)}</span>${TEAM_ROUTES.includes(k) && S.teams[S.order.find((id) => S.teams[id].meeting.started && !S.teams[id].meeting.finished) || ""]?.id === S.teamId && k === "meet" ? `<i class="live-dot"></i>` : ""}</a>`).join("");
   $("#avs").innerHTML = t.members.map((id) => `<div class="av" title="${esc(P[id].name)}">${initials(P[id].name)}</div>`).join("");
   renderMe();
   $("#team-name").textContent = `${t.members.length} seats, ${t.day}s ${t.time}`;
@@ -1475,12 +1522,14 @@ function renderTop() {
   $("#top-actions").innerHTML = live.length
     ? live.map((x) => `<a href="#meet" class="pill live" data-act="switchTeam" data-team="${x.id}" style="text-decoration:none">${esc(x.short)} meeting <span data-clock="${x.id}">${mmss(total(x.meeting))}</span></a>`).join("")
     : `<button class="btn sm ghost" data-act="tourStart" title="Guided tour with the coach">${ic("mic")} Tour</button><span class="pill">${weekOfLabel()}</span>`;
+  if (!S.tour.on) $("#top-actions").insertAdjacentHTML("afterbegin", `<label class="viewas ${viewAs() !== "lead" ? "on" : ""}" title="Preview what each access level sees">${ic("lock")}<span>View as</span><select data-viewas>${Object.entries(VIEWS).map(([k, v]) => `<option value="${k}" ${k === viewAs() ? "selected" : ""}>${v[0]}</option>`).join("")}</select></label>`);
 }
 function render() {
   applyBrand(); renderNav(); renderTop();
   $("#app").classList.toggle("presenting", presenting());
   const R = { home: renderHome, meet: renderMeet, num: renderNumbers, pri: renderPriorities, issue: renderIssues, todo: renderTodos, head: renderHeadlines, company: renderCompany, vision: renderVision, roles: renderRoles, q11: renderQ11, coach: renderCoach, console: renderConsole, settings: renderSettings };
-  $("#page").innerHTML = (R[S.route] || renderHome)();
+  if (viewTeams().length === 1 && S.teamId !== viewTeams()[0]) { S.teamId = viewTeams()[0]; renderNav(); renderTop(); }
+  $("#page").innerHTML = (viewAs() !== "lead" ? `<div class="va-bar">${ic("lock")}<span>Previewing as <b>${VIEWS[viewAs()][0]}</b>. ${VIEWS[viewAs()][1]}</span></div>` : "") + (!canRoute(S.route) ? renderRestricted() : (R[S.route] || renderHome)() + (S.route === "settings" ? accessCard() : ""));
   if (S.route === "coach" && S.coach.board.open) mountBoard();
   save();
   if (S.tour.on) setTimeout(tourPlace, 60);
@@ -1902,20 +1951,20 @@ function renderVision() {
     </div></div>`;
 }
 function renderRoles() {
-  const E = S.ui.editRoles; S.openSeats = S.openSeats || {}; S.extraSeats = S.extraSeats || [];
+  const E = S.ui.editRoles && viewAs() === "lead"; S.openSeats = S.openSeats || {}; S.extraSeats = S.extraSeats || []; const FUT = S.ui.chartView === "future" || E;
   const DEPT = { lc: ["Sales & Marketing", "#2A9D8F"], to: ["Operations & Warehouse", "var(--copper)"], pr: ["Finance", "#6C5CE7"], jr: ["People", "#D4567A"] };
   const fitRow = (fit) => `<div class="fitp">${["Gets it", "Wants it", "Capacity"].map((l, i) => `<span class="${fit[i] ? "y" : "n"}">${l}</span>`).join("")}</div>`;
   const seat = (slot, tier = "") => { const roles = S.seats[slot] || [], fit = S.fit[slot] || [1, 1, 1], id = S.holder[slot] || slot, title = S.seatTitles[slot] || P[slot].seat, isOpen = !!S.openSeats[slot];
     if (E && S.ui.editSeat === slot) return `<form class="seat ${tier} open editing" data-form="seatEdit" data-id="${slot}"><label class="field">Seat name<input class="input" name="seat" value="${esc(title)}"></label><label class="field" style="margin-top:8px">Who sits here<select class="input" name="who"><option value="__open" ${isOpen ? "selected" : ""}>Open seat (hiring)</option>${people.map((p) => `<option value="${p.id}" ${!isOpen && p.id === id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label><label class="field" style="margin-top:8px">Roles, one per line<textarea class="input" name="roles" rows="5">${esc(roles.join("\n"))}</textarea></label><div class="field" style="margin-top:8px">Fit<div class="row" style="gap:12px">${["Gets it", "Wants it", "Capacity"].map((l, i) => `<label class="row" style="gap:5px;font-size:12.5px;color:var(--body)"><input type="checkbox" name="f${i}" ${fit[i] ? "checked" : ""}>${l}</label>`).join("")}</div></div><div class="row" style="margin-top:10px"><button class="btn primary sm">Save</button><button class="btn ghost sm" type="button" data-act="editSeat" data-id="">Cancel</button></div></form>`;
     return `<button class="seat ${tier} ${isOpen ? "vacant" : ""} ${E ? "open" : ""}" data-act="${E ? "editSeat" : "seatToggle"}" data-id="${slot}">
       <div class="seat-h">${isOpen ? `<span class="sav vac">${ic("plus")}</span>` : `<span class="sav">${initials(P[id].name)}</span>`}<div><div class="role">${esc(title)}</div><div class="who">${isOpen ? `<span class="tag acc">Open seat</span>` : esc(P[id].name)}</div></div>${E ? `<span class="kbd edit">Edit</span>` : `<span class="rc">${roles.length}</span>`}</div>
-      <ul>${roles.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${isOpen ? "" : fitRow(fit)}</button>`; };
-  const extra = (x) => `<div class="seat sm vacant ${E ? "open" : ""}"><div class="seat-h"><span class="sav vac">${ic("plus")}</span><div><div class="role">${esc(x.title)}</div><div class="who"><span class="tag acc">Open seat</span></div></div>${E ? `<button class="btn sm ghost" data-act="seatRemove" data-id="${x.id}" title="Remove this seat">${ic("x")}</button>` : `<span class="rc">${x.roles.length}</span>`}</div><ul style="display:block">${x.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`;
+      <ul>${roles.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${isOpen ? "" : fitOK(slot) ? fitRow(fit) : lockTag}</button>`; };
+  const extra = (x) => `<div class="seat sm vacant ${E ? "open" : ""}"><div class="seat-h"><span class="sav vac">${ic("plus")}</span><div><div class="role">${esc(x.title)}</div><div class="who"><span class="tag acc">${x.open ? "Open seat" : "Future seat"}</span></div></div>${E ? `<button class="btn sm ghost" data-act="seatRemove" data-id="${x.id}" title="Remove this seat">${ic("x")}</button>` : `<span class="rc">${x.roles.length}</span>`}</div><ul style="display:block">${x.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`;
   const addForm = (parent) => E ? (S.ui.addSeat === parent ? `<form class="seat sm open editing" data-form="seatAdd" data-parent="${parent}"><label class="field">New seat<input class="input" name="title" placeholder="Seat title" required></label><label class="field" style="margin-top:8px">Roles, one per line<textarea class="input" name="roles" rows="3" placeholder="Up to five"></textarea></label><div class="row" style="margin-top:10px"><button class="btn primary sm">Add open seat</button><button class="btn ghost sm" type="button" data-act="seatAddOpen" data-id="">Cancel</button></div></form>` : `<button class="seat-add" data-act="seatAddOpen" data-id="${parent}">${ic("plus")} Add a seat</button>`) : "";
-  const col = (head, kids) => `<div class="lane" style="--lane:${DEPT[head][1]}"><div class="lane-h">${esc(DEPT[head][0])}</div>${seat(head)}<div class="subs">${kids.map((k) => seat(k, "sm")).join("")}${S.extraSeats.filter((x) => x.parent === head).map(extra).join("")}${addForm(head)}</div></div>`;
-  const all = Object.keys(S.seatTitles), openN = all.filter((s) => S.openSeats[s]).length + S.extraSeats.length, total = all.length + S.extraSeats.length, watch = all.filter((s) => !S.openSeats[s] && (S.fit[s] || [1, 1, 1]).includes(0)).length;
-  return head(esc(S.labels.roles), E ? "Editing. Click a seat to rename it, change who sits in it, or mark it open. Add a seat under any department." : "Structure first, people second. Every seat has its roles and one name. Open seats show what you're hiring for. Click any seat to see its roles.", `<button class="btn ${E ? "primary" : ""}" data-act="ui" data-k="editRoles">${E ? "Done editing" : "Edit structure"}</button>`)
-    + figs([{ v: total, l: "seats" }, { v: total - openN, l: "filled", c: "good" }, { v: openN, l: "open, hiring", c: openN ? "warn" : "" }, { v: watch, l: "fit to talk about", c: watch ? "bad" : "good" }])
+  const col = (head, kids) => `<div class="lane" style="--lane:${DEPT[head][1]}"><div class="lane-h">${esc(DEPT[head][0])}</div>${seat(head)}<div class="subs">${kids.map((k) => seat(k, "sm")).join("")}${S.extraSeats.filter((x) => x.parent === head && (FUT || x.open)).map(extra).join("")}${FUT ? addForm(head) : ""}</div></div>`;
+  const all = Object.keys(S.seatTitles), xOpen = S.extraSeats.filter((x) => x.open).length, futN = FUT ? S.extraSeats.length - xOpen : 0, openN = all.filter((s) => S.openSeats[s]).length + xOpen, total = all.length + xOpen + futN, watch = all.filter((s) => !S.openSeats[s] && (S.fit[s] || [1, 1, 1]).includes(0)).length;
+  return head(esc(S.labels.roles), E ? "Editing. Click a seat to rename it, change who sits in it, or mark it open. Add a seat under any department." : "Structure first, people second. Every seat has its roles and one name. Open seats show what you're hiring for. Click any seat to see its roles.", `<span class="seg2"><button class="${!FUT ? "on" : ""}" data-act="chartView" data-id="current">Current state</button><button class="${FUT ? "on" : ""}" data-act="chartView" data-id="future">Future state</button></span>${viewAs() === "lead" ? `<button class="btn ${E ? "primary" : ""}" data-act="ui" data-k="editRoles">${E ? "Done editing" : "Edit structure"}</button>` : ""}`)
+    + figs([{ v: total, l: "seats" }, { v: all.length + xOpen - openN, l: "filled", c: "good" }, { v: openN, l: "open, hiring", c: openN ? "warn" : "" }, ...(FUT ? [{ v: futN, l: "future seats planned", c: futN ? "warn" : "" }] : []), ...(viewAs() === "lead" ? [{ v: watch, l: "fit to talk about", c: watch ? "bad" : "good" }] : [])])
     + `<div class="tree"><div class="lead-pair">${seat("dw", "top")}<div class="vline"></div>${seat("mb", "top")}</div>
       <div class="branch">${col("lc", ["cn", "sp", "bt"])}${col("to", ["af", "dh", "ra"])}${col("pr", ["nw"])}${col("jr", ["ko"])}</div></div>`;
 }
@@ -2022,6 +2071,7 @@ const ACT = {
   calOutlook(el) { window.open(outlookUrl(calEvent(el.dataset.k, el.dataset.id)), "_blank", "noopener"); toast("Opening Outlook with the meeting filled in"); return false; },
   calIcs(el) { if (el.dataset.k === "all") icsDownload("weekly-meetings.ics", S.order.map((id) => calEvent("team", id))); else { const e = calEvent(el.dataset.k, el.dataset.id); icsDownload(e.subject.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".ics", [e]); } return false; },
   editSeat(el) { S.ui.editSeat = el.dataset.id || null; },
+  chartView(el) { S.ui.chartView = el.dataset.id; S.ui.editRoles = false; },
   seatAddOpen(el) { S.ui.addSeat = el.dataset.id || null; },
   seatRemove(el) { S.extraSeats = (S.extraSeats || []).filter((x) => x.id !== el.dataset.id); toast("Seat removed"); },
   print() { window.print(); return false; },
