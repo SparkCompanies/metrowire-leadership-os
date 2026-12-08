@@ -786,6 +786,79 @@ body{background:linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--b
 @media (max-width:1000px){ .hero-top{flex-direction:column; align-items:stretch} .hero-next{min-width:0} }
 @media (max-width:820px){ .hero{padding:20px 18px} .hero h1{font-size:28px} .hero-stats{grid-template-columns:1fr 1fr} .tour-strip{flex-wrap:wrap} }
 
+
+/* ---------- v27: roles chart ---------- */
+.tree{align-items:stretch}
+.lead-pair{display:flex; flex-direction:column; align-items:center}
+.vline{height:22px; background:color-mix(in srgb, var(--ink) 22%, transparent)}
+.branch{gap:16px; padding-top:22px; justify-content:center}
+.branch::before{left:12%; right:12%; background:color-mix(in srgb, var(--ink) 22%, transparent)}
+.branch > div::before{height:22px; margin-top:-22px; background:color-mix(in srgb, var(--ink) 22%, transparent)}
+.lane{flex:1; min-width:0; max-width:290px; display:flex; flex-direction:column; align-items:stretch!important; gap:0}
+.lane::before{align-self:center}
+.lane-h{align-self:center; margin-bottom:8px; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lane); background:color-mix(in srgb, var(--lane) 12%, var(--surface))}
+.seat{width:auto; padding:12px 14px; border-radius:14px; border-top:3px solid var(--lane, var(--navy)); background:var(--surface)}
+.seat.top{width:300px; border-top-color:var(--navy); padding:14px 16px}
+.seat.sm{width:auto; padding:10px 12px}
+.seat-h{display:flex; align-items:center; gap:10px}
+.seat-h > div{flex:1; min-width:0}
+.sav{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; flex:none; font-size:12px; font-weight:700; color:#fff; background:var(--lane, var(--navy)); box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.seat.sm .sav{width:30px; height:30px; font-size:10.5px}
+.seat.top .sav{width:42px; height:42px; font-size:14px}
+.sav.vac{background:transparent; color:var(--lane, var(--acc)); border:1.5px dashed var(--lane, var(--acc)); box-shadow:none}
+.sav.vac svg{width:15px; height:15px}
+.seat .role{font-size:14.5px; line-height:1.2}
+.seat.top .role{font-size:17px}
+.seat .who{margin-top:2px; font-size:13px}
+.seat .rc{flex:none; min-width:22px; height:22px; padding:0 6px; border-radius:999px; display:grid; place-items:center; font-size:11px; font-weight:700; color:var(--muted); background:var(--line-2)}
+.seat .edit{flex:none}
+.seat ul{margin-top:10px}
+.seat.vacant{background:color-mix(in srgb, var(--lane, var(--acc)) 5%, var(--surface)); border:1.5px dashed color-mix(in srgb, var(--lane, var(--acc)) 55%, transparent); border-top-width:1.5px; box-shadow:none}
+.fitp{display:flex; gap:5px; margin-top:10px; flex-wrap:wrap}
+.fitp span{font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:999px}
+.fitp .y{color:var(--good); background:var(--good-soft)}
+.fitp .n{color:var(--bad); background:var(--bad-soft)}
+.subs{border-left:2px solid color-mix(in srgb, var(--lane) 35%, transparent); margin-top:10px; padding-left:14px; gap:10px}
+.seat-add{display:flex; align-items:center; justify-content:center; gap:6px; padding:9px; border-radius:12px; border:1.5px dashed var(--line); color:var(--muted); font-size:13px}
+.seat-add:hover{border-color:var(--lane); color:var(--lane)}
+.seat-add svg{width:14px; height:14px}
+.seat.editing{width:auto}
+@media (max-width:820px){ .lane{max-width:none; width:100%} .seat.top{width:100%} }
+@media print{ .seat-add{display:none} }
+
+
+/* ---------- v28: calendar wiring + color on tiles ---------- */
+.calbtns{display:inline-flex; gap:6px; margin-left:auto; flex:none}
+.calbtns .btn svg,.wk-h .btn svg,.hero-next .btn svg{width:14px; height:14px}
+.tcal{display:flex; align-items:center; gap:10px; margin-top:14px; padding:10px 12px; border-radius:12px; font-size:12.5px; color:var(--body); background:color-mix(in srgb, var(--lane, var(--navy)) 7%, var(--surface))}
+.tcal > svg{width:16px; height:16px; color:var(--lane, var(--navy)); flex:none}
+.wk-h{display:flex; align-items:center; gap:12px; padding:14px 22px; border-radius:var(--r) var(--r) 0 0; color:var(--on-primary); background:linear-gradient(120deg, var(--navy), color-mix(in srgb, var(--navy) 70%, var(--copper)))}
+.wk-h b{font-family:var(--display); font-size:16px}
+.wk-h .kbd{color:var(--on-primary); opacity:.75; flex:1}
+.btn.onp{background:var(--on-primary-wash); color:var(--on-primary); border-color:var(--on-primary-line)}
+.hero-next .btn.onp{grid-column:1 / -1; grid-row:4; margin-top:10px; justify-content:center}
+.slot{border-left:4px solid var(--lane, var(--navy)); background:color-mix(in srgb, var(--lane, var(--navy)) 8%, var(--surface))}
+.day.today{background:color-mix(in srgb, var(--acc) 7%, transparent); border-radius:0 0 10px 10px; padding:10px 8px 8px; margin:0 -8px}
+.tcard{position:relative; overflow:hidden; border-top:4px solid var(--lane); background:linear-gradient(180deg, color-mix(in srgb, var(--lane) 9%, var(--surface)) 0, var(--surface) 120px)}
+.tcard .avs .av{background:var(--lane)}
+.tfigs{gap:8px; border-top:0; padding-top:0}
+.tfigs > div{padding:10px 12px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line-2)}
+.tfigs b.good{color:var(--good)} .tfigs b.bad{color:var(--bad)} .tfigs b.warn{color:var(--warn)}
+.tfigs > div:has(b.good){background:var(--good-soft); border-color:transparent}
+.tfigs > div:has(b.bad){background:var(--bad-soft); border-color:transparent}
+.tfigs > div:has(b.warn){background:var(--warn-soft); border-color:transparent}
+.main .card:not(.tcard):not(.week){border:1px solid var(--line-2); background:linear-gradient(180deg, color-mix(in srgb, var(--navy) 5%, var(--surface)) 0, var(--surface) 84px)}
+.main .card > .card-h h2{position:relative; padding-left:14px}
+.main .card > .card-h h2::before{content:""; position:absolute; left:0; top:.15em; bottom:.15em; width:4px; border-radius:4px; background:linear-gradient(var(--copper), var(--navy))}
+.figures{gap:12px; flex-wrap:wrap}
+.figures .fig{flex:1; min-width:130px; margin:0; padding:14px 16px; border:1px solid var(--line-2); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); border-left:4px solid var(--navy)}
+.figures .fig:has(.good){border-left-color:var(--good); background:linear-gradient(120deg, var(--good-soft), var(--surface) 70%)}
+.figures .fig:has(.warn){border-left-color:var(--warn); background:linear-gradient(120deg, var(--warn-soft), var(--surface) 70%)}
+.figures .fig:has(.bad){border-left-color:var(--bad); background:linear-gradient(120deg, var(--bad-soft), var(--surface) 70%)}
+.stage .figures .fig,.stage .card{background:var(--surface); border-color:var(--line)}
+@media (max-width:820px){ .tcal,.wk-h{flex-wrap:wrap} .calbtns{margin-left:0} }
+@media print{ .calbtns,.tcal,.wk-h .btn{display:none} }
+
 </style>
 </head>
 <body>
@@ -802,7 +875,7 @@ body{background:linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--b
   <symbol id="ic-console" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
   <symbol id="ic-set" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
-  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="ic-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -1079,6 +1152,8 @@ S.seatTitles = Object.fromEntries(people.map((p) => [p.id, p.seat]));
 S.holder = Object.fromEntries(people.map((p) => [p.id, p.id]));
 S.fit = { lc: [1, 1, 0], bt: [1, 1, 0], ra: [1, 1, 0] };
 S.brand = { product: "Leadership OS", logo: "", logoLight: false, primary: "#1F3280", accent: "#C4702A", font: "century", powered: true, pinHash: "" };
+S.openSeats = {};
+S.extraSeats = [{ id: "x1", title: "Safety & Compliance Manager", parent: "to", roles: ["OSHA and DOT compliance", "Incident reviews", "Safety training"] }, { id: "x2", title: "Counter Sales Rep, Atlanta", parent: "lc", roles: ["Will-call counter", "Inbound orders", "Second shift"] }];
 S.personal = [];
 S.weekOffset = 0; S.extraPeople = [];
 S.tour = { on: false, i: 0, auto: true, muted: false, done: false };
@@ -1147,7 +1222,7 @@ const teamDue = (t) => shortDate(addDays(teamDate(t), 7));
 const reseedDues = () => S.order.forEach((id) => S.teams[id].todos.forEach((x) => { if (!x.fromMeeting && /^(Sep|Aug) /.test(x.due || "")) x.due = shortDate(teamDate(S.teams[id])); }));
 const weekOfLabel = () => `Week of ${shortDate(weekStart())}, ${weekStart().getFullYear()}`;
 /* ---------------- persistence (per browser) ---------------- */
-const SAVE_KEY = "mwc-los-demo-v11";
+const SAVE_KEY = "mwc-los-demo-v13";
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ S }, (k, v) => v instanceof Set ? { __set: [...v] } : v)); } catch (e) {} }
 function load() {
   try { const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
@@ -1557,16 +1632,35 @@ function draftRecap() {
 }
 
 /* ---------------- company overview ---------------- */
+
+/* ---------- calendar: Outlook + .ics ---------- */
+const _p2 = (n) => String(n).padStart(2, "0");
+const _loc = (d) => `${d.getFullYear()}-${_p2(d.getMonth() + 1)}-${_p2(d.getDate())}T${_p2(d.getHours())}:${_p2(d.getMinutes())}:00`;
+const _icsT = (d) => _loc(d).replace(/[-:]/g, "");
+function atTime(day, time) { const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(time || "9:00 AM") || [0, 9, 0, "AM"]; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; const d = new Date(day); d.setHours(h, +m[2], 0, 0); return d; }
+function calEvent(kind, id) {
+  if (kind === "coach") { const c = S.coach.next, d = _D(c.n || 21); return { subject: `${c.what} with ${S.coach.name || "your coach"}`, start: atTime(d, "8:30 AM"), mins: 480, body: `${c.what}. Session prep and notes live in ${S.brand.product}, Coach tools.`, loc: c.where || "", weekly: false }; }
+  const t = S.teams[id]; let st = atTime(teamDate(t), t.time); if (st < new Date() && !(t.meeting.started && !t.meeting.finished)) st = addDays(st, 7);
+  return { subject: `${t.name}: ${S.labels.meet}`, start: st, mins: 90, body: `${S.labels.meet} for ${t.name}. Led by ${P[t.lead].name}. Same day, same time, 90 minutes. Open it in ${S.brand.product}: ${location.href.split("#")[0]}#meet`, loc: "Microsoft Teams / conference room", weekly: true, day: ["MO", "TU", "WE", "TH", "FR"][t.dayIdx] };
+}
+function outlookUrl(e) { const end = new Date(e.start.getTime() + e.mins * 60000); return "https://outlook.office.com/calendar/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=" + encodeURIComponent(e.subject) + "&startdt=" + encodeURIComponent(_loc(e.start)) + "&enddt=" + encodeURIComponent(_loc(end)) + "&body=" + encodeURIComponent(e.body) + "&location=" + encodeURIComponent(e.loc); }
+function icsText(list) { const esc2 = (s) => String(s).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Spark Companies//Leadership OS//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...list.flatMap((e, i) => { const end = new Date(e.start.getTime() + e.mins * 60000); return ["BEGIN:VEVENT", `UID:${_icsT(e.start)}-${i}-${Math.random().toString(36).slice(2, 8)}@leadership-os`, `DTSTAMP:${_icsT(new Date())}`, `DTSTART:${_icsT(e.start)}`, `DTEND:${_icsT(end)}`, ...(e.weekly ? [`RRULE:FREQ=WEEKLY;BYDAY=${e.day}`] : []), `SUMMARY:${esc2(e.subject)}`, `DESCRIPTION:${esc2(e.body)}`, `LOCATION:${esc2(e.loc)}`, "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:Reminder", "END:VALARM", "END:VEVENT"]; }), "END:VCALENDAR"].join("\r\n"); }
+function icsDownload(name, list) { try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([icsText(list)], { type: "text/calendar" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast("Calendar file downloaded. Open it to add to Outlook."); } catch (e) { toast("Could not create the calendar file in this browser"); } }
+const calBtns = (kind, id, cls = "") => `<span class="calbtns ${cls}"><button class="btn sm ${cls}" data-act="calOutlook" data-k="${kind}" data-id="${id}" title="Opens Outlook with this meeting filled in">${ic("cal")} Add to Outlook</button><button class="btn sm ghost ${cls}" data-act="calIcs" data-k="${kind}" data-id="${id}" title="Recurring invite for Outlook, Google or Apple Calendar">.ics</button></span>`;
+const TEAMC = ["var(--navy)", "var(--copper)", "#2A9D8F", "#6C5CE7", "#D4567A", "#3B82C4"];
+const teamColor = (id) => TEAMC[Math.max(0, S.order.indexOf(id)) % TEAMC.length];
+
 function renderCompany() {
   const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
   const byDay = (i) => S.order.map((id) => S.teams[id]).filter((t) => t.dayIdx === i);
-  const teamCard = (t) => { const s = tstats(t), live = t.meeting.started && !t.meeting.finished; return `<div class="card tcard"><div class="card-b">
+  const teamCard = (t) => { const s = tstats(t), live = t.meeting.started && !t.meeting.finished; return `<div class="card tcard" style="--lane:${teamColor(t.id)}"><div class="card-b">
       <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>${esc(t.name)}</h2><div class="kbd" style="margin-top:4px">${esc(t.day)}s at ${esc(t.time)}, led by ${esc(P[t.lead].name)}</div></div>${live ? `<span class="pill live">In progress</span>` : `<span class="tag ${t.lastRating >= 8 ? "good" : "warn"}">Last rated ${t.lastRating}</span>`}</div>
       <div class="tfigs"><div><b class="${s.todo >= 90 ? "good" : "warn"}">${s.todo}%</b><span>to-dos done</span></div><div><b class="${s.numOn === s.numAll ? "good" : ""}">${s.numOn}<small>/${s.numAll}</small></b><span>numbers on goal</span></div><div><b class="${s.off ? "bad" : "good"}">${s.off}</b><span>priorities off track</span></div><div><b>${s.open}</b><span>open issues</span></div></div>
-      <div class="row" style="justify-content:space-between;margin-top:14px"><div class="avs">${t.members.map((id) => `<div class="av" title="${esc(P[id].name)}">${initials(P[id].name)}</div>`).join("")}</div><div class="row" style="gap:14px">${rateDots(t.ratings)}<button class="btn sm" data-act="openTeam" data-team="${t.id}">Open</button></div></div></div></div>`; };
+      <div class="row" style="justify-content:space-between;margin-top:14px"><div class="avs">${t.members.map((id) => `<div class="av" title="${esc(P[id].name)}">${initials(P[id].name)}</div>`).join("")}</div><div class="row" style="gap:14px">${rateDots(t.ratings)}<button class="btn sm" data-act="openTeam" data-team="${t.id}">Open</button></div></div><div class="tcal">${ic("cal")}<span>Next: ${shortDate(calEvent("team", t.id).start)} at ${esc(t.time)}, repeats weekly</span>${calBtns("team", t.id)}</div></div></div>`; };
   const up = S.teams.lead.issues.filter((i) => i.from && !i.solved);
   return `<div class="page-head"><div><h1>${esc(S.company)}</h1><p class="lede">${S.order.length} teams, ${S.order.length} weekly meetings, one rhythm. Departmental issues that need the leadership team get sent up and land on Thursday's list with their source attached.</p></div></div>
-    <div class="card week"><div class="card-b" style="padding:14px 22px 18px"><div class="days">${days.map((d, i) => `<div class="day ${!S.weekOffset && i === todayIdx() ? "today" : ""}"><div class="dn">${d}${!S.weekOffset && i === todayIdx() ? `<span class="kbd">today</span>` : ""}</div>${byDay(i).map((t) => `<button class="slot ${t.meeting.started && !t.meeting.finished ? "live" : ""}" data-act="openTeam" data-team="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.time)}</span></button>`).join("") || `<div class="slot empty-slot">No meeting</div>`}</div>`).join("")}</div></div></div>
+    <div class="card week"><div class="wk-h"><b>The weekly rhythm</b><span class="kbd">Every meeting is a recurring Outlook invite, one click</span><button class="btn sm acc" data-act="calIcs" data-k="all" data-id="">${ic("cal")} Add all ${S.order.length} to Outlook</button></div><div class="card-b" style="padding:14px 22px 18px"><div class="days">${days.map((d, i) => `<div class="day ${!S.weekOffset && i === todayIdx() ? "today" : ""}"><div class="dn">${d}${!S.weekOffset && i === todayIdx() ? `<span class="kbd">today</span>` : ""}</div>${byDay(i).map((t) => `<button class="slot ${t.meeting.started && !t.meeting.finished ? "live" : ""}" style="--lane:${teamColor(t.id)}" data-act="openTeam" data-team="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.time)}</span></button>`).join("") || `<div class="slot empty-slot">No meeting</div>`}</div>`).join("")}</div></div></div>
     <div class="grid g2" style="margin-top:18px">${S.order.map((id) => teamCard(S.teams[id])).join("")}</div>
     <div class="grid g2" style="margin-top:18px">
       ${card("Sent up to leadership", up.length ? `<div class="list">${up.map((i) => `<div class="item"><span class="tag acc">${esc(i.from)}</span><div class="txt">${esc(i.text)}</div>${ownerTag(i.owner)}</div>`).join("")}</div>` : `<div class="empty">Nothing waiting. Open a department's meeting, pick an issue, and choose "Send up" to see it land here.</div>`, `${up.length} waiting for Thursday`)}
@@ -1597,7 +1691,7 @@ function renderHome() {
   return `<section class="hero">
       <div class="hero-top">
         <div class="hero-l"><div class="hero-date">${esc(longDate(todayD()))}</div><h1>${hi}, ${esc(name.split(" ")[0])}.</h1><p>You hold the <b>${esc(P[me].seat)}</b> seat${teams.length ? ` on ${teams.map((t) => `<b>${esc(S.teams[t].name)}</b>`).join(" and ")}` : ""}.</p></div>
-        ${next ? `<div class="hero-next"><span class="lbl">${live ? "In progress" : "Next meeting"}</span><b>${esc(next.name)}</b><span class="when">${isTeamToday(next) ? "Today" : esc(DAYL[next.dayIdx]) + ", " + shortDate(teamDate(next))} at ${esc(next.time)}</span><button class="btn acc" data-act="openTeam" data-team="${next.id}">${live ? "Rejoin" : "Open"} ${ic("next")}</button></div>` : ""}
+        ${next ? `<div class="hero-next"><span class="lbl">${live ? "In progress" : "Next meeting"}</span><b>${esc(next.name)}</b><span class="when">${isTeamToday(next) ? "Today" : esc(DAYL[next.dayIdx]) + ", " + shortDate(teamDate(next))} at ${esc(next.time)}</span><button class="btn acc" data-act="openTeam" data-team="${next.id}">${live ? "Rejoin" : "Open"} ${ic("next")}</button><button class="btn sm onp" data-act="calOutlook" data-k="team" data-id="${next.id}">${ic("cal")} Add to Outlook</button></div>` : ""}
       </div>
       <div class="hero-stats">
         <div class="hs"><b>${open.length}</b><span>to-do${open.length === 1 ? "" : "s"} open</span></div>
@@ -1681,7 +1775,7 @@ function renderCoach() {
         <div class="row" style="margin-top:16px;gap:8px"><button class="btn sm ${S.ui.msgOpen ? "primary" : ""}" data-act="ui" data-k="msgOpen">${ic("mail")} Message Rachel</button><button class="btn sm ${S.ui.bookOpen ? "primary" : ""}" data-act="ui" data-k="bookOpen">Book a check-in</button><a class="btn sm ghost" href="#console">See what Rachel sees</a></div>
         ${S.ui.msgOpen ? `<form data-form="msg" style="margin-top:14px"><textarea class="input" name="m" rows="3" placeholder="Rachel, before Tuesday..." required></textarea><div class="row" style="margin-top:8px"><button class="btn primary sm">Send</button><span class="kbd">Goes to Rachel by email and shows in her console.</span></div></form>` : ""}
         ${S.ui.bookOpen ? `<div style="margin-top:14px"><div class="kbd" style="margin-bottom:8px">Rachel's open 30-minute slots this week</div><div class="row">${_slots().map((s) => `<button class="btn sm ${c.booked === s ? "primary" : ""}" data-act="book" data-s="${s}">${s}</button>`).join("")}</div>${c.booked ? `<div class="kbd" style="margin-top:8px">Booked. Invite sent to you and Rachel for ${esc(c.booked)}.</div>` : ""}</div>` : ""}</div></div>
-      <div class="card"><div class="card-b"><div class="next"><div class="cal"><b>${_M[_D(c.next.n || 21).getMonth()].toUpperCase()}</b><span>${_D(c.next.n || 21).getDate()}</span></div><div class="txt"><b>${esc(c.next.what)}</b>${esc(c.next.when)}, ${esc(c.next.time)}<br>${esc(c.next.where)}<br><span class="kbd">Last session ${esc(c.last)}</span></div></div></div></div>
+      <div class="card"><div class="card-b"><div class="next"><div class="cal"><b>${_M[_D(c.next.n || 21).getMonth()].toUpperCase()}</b><span>${_D(c.next.n || 21).getDate()}</span></div><div class="txt"><b>${esc(c.next.what)}</b>${esc(c.next.when)}, ${esc(c.next.time)}<br>${esc(c.next.where)}<br><span class="kbd">Last session ${esc(c.last)}</span></div></div><div class="tcal" style="margin-top:14px">${ic("cal")}<span>Put the session on everyone's calendar</span>${calBtns("coach", "")}</div></div></div>
     </div>
     ${board}
     <div class="card" style="margin-bottom:18px"><div class="card-h"><h2>Tools from your coach</h2><span class="kbd">Used before and between sessions</span></div><div class="card-b tools">
@@ -1775,21 +1869,22 @@ function renderVision() {
     </div></div>`;
 }
 function renderRoles() {
-  const E = S.ui.editRoles;
-  const seat = (slot, _r, _f, small = false) => { const roles = S.seats[slot] || [], fit = S.fit[slot] || [1, 1, 1], id = S.holder[slot] || slot, title = S.seatTitles[slot] || P[slot].seat;
-    if (E && S.ui.editSeat === slot) return `<form class="seat ${small ? "sm" : ""} open editing" data-form="seatEdit" data-id="${slot}"><label class="field">Seat name<input class="input" name="seat" value="${esc(title)}"></label><label class="field" style="margin-top:8px">Who sits here<select class="input" name="who">${people.map((p) => `<option value="${p.id}" ${p.id === id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label><label class="field" style="margin-top:8px">Roles, one per line<textarea class="input" name="roles" rows="5">${esc(roles.join("\n"))}</textarea></label><div class="field" style="margin-top:8px">Fit<div class="row" style="gap:12px">${["Gets it", "Wants it", "Capacity"].map((l, i) => `<label class="row" style="gap:5px;font-size:12.5px;color:var(--body)"><input type="checkbox" name="f${i}" ${fit[i] ? "checked" : ""}>${l}</label>`).join("")}</div></div><div class="row" style="margin-top:10px"><button class="btn primary sm">Save</button><button class="btn ghost sm" type="button" data-act="editSeat" data-id="">Cancel</button></div></form>`;
-    return `<button class="seat ${small ? "sm" : ""} ${E ? "open" : ""}" data-act="${E ? "editSeat" : "seatToggle"}" data-id="${slot}"><div class="role">${esc(title)}${E ? `<span class="kbd" style="float:right">Edit</span>` : ""}</div><div class="who"><span class="av" style="margin:0;border:0;width:24px;height:24px;font-size:9px;background:var(--acc-soft);color:var(--acc-ink)">${initials(P[id].name)}</span>${esc(P[id].name)}</div>
-    <ul>${roles.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="fit">Fit ${fit.map((f) => `<span class="dot ${f ? "good" : "bad"}"></span>`).join("")} <span style="margin-left:4px">gets it, wants it, capacity</span></div></button>`; };
-  const sub = (arr) => `<div class="subs">${arr.join("")}</div>`;
-  return head(esc(S.labels.roles), E ? "Editing. Click any seat to rename it, change who sits in it, rewrite its roles, or update the fit check." : "Structure first, people second. Every seat has five roles and one name. Click a seat to see its roles. Each department head runs their own weekly meeting with the seats beneath them.", `<button class="btn ${E ? "primary" : ""}" data-act="ui" data-k="editRoles">${E ? "Done editing" : "Edit structure"}</button>`)
-    + `<div class="tree">${seat("dw", ["Vision and culture", "Big relationships", "Board", "Industry voice", "Big ideas"])}<div class="vline"></div>
-      ${seat("mb", ["Run the business day to day", "Lead the weekly meeting", "Remove obstacles", "Hold the plan", "Integrate the team"])}
-      <div class="branch">
-        <div>${seat("lc", ["New business", "Account renewals", "Pricing", "Marketing", "Customer feedback loop"], [1, 1, 0])}${sub([seat("cn", ["Tier-1 prospects", "Dormant accounts", "Quotes over $50k"], [1, 1, 1], true), seat("sp", ["Inbound quotes", "CRM hygiene", "Quote turnaround"], [1, 1, 1], true), seat("bt", ["Website and leads", "Case studies", "Trade shows"], [1, 1, 0], true)])}</div>
-        <div>${seat("to", ["Terminals and fleet", "On-time delivery", "Safety", "Driver scorecards", "Vendor management"])}${sub([seat("af", ["Detroit terminal", "Dock operations", "Scorecard rollout"], [1, 1, 1], true), seat("dh", ["Fleet maintenance", "Driver app", "Trailers"], [1, 1, 1], true), seat("ra", ["Dispatch", "Night coverage", "Response time"], [1, 1, 0], true)])}</div>
-        <div>${seat("pr", ["Cash and forecasting", "Books and close", "AR and terms", "Fuel surcharge model", "Systems"])}${sub([seat("nw", ["AR collections", "Invoicing", "Timecards"], [1, 1, 1], true)])}</div>
-        <div>${seat("jr", ["Hiring", "Onboarding and training", "Team member relations", "Compliance", "Turnover"])}${sub([seat("ko", ["Onboarding", "Benefits", "Policy"], [1, 1, 1], true)])}</div>
-      </div></div>`;
+  const E = S.ui.editRoles; S.openSeats = S.openSeats || {}; S.extraSeats = S.extraSeats || [];
+  const DEPT = { lc: ["Sales & Marketing", "#2A9D8F"], to: ["Operations & Warehouse", "var(--copper)"], pr: ["Finance", "#6C5CE7"], jr: ["People", "#D4567A"] };
+  const fitRow = (fit) => `<div class="fitp">${["Gets it", "Wants it", "Capacity"].map((l, i) => `<span class="${fit[i] ? "y" : "n"}">${l}</span>`).join("")}</div>`;
+  const seat = (slot, tier = "") => { const roles = S.seats[slot] || [], fit = S.fit[slot] || [1, 1, 1], id = S.holder[slot] || slot, title = S.seatTitles[slot] || P[slot].seat, isOpen = !!S.openSeats[slot];
+    if (E && S.ui.editSeat === slot) return `<form class="seat ${tier} open editing" data-form="seatEdit" data-id="${slot}"><label class="field">Seat name<input class="input" name="seat" value="${esc(title)}"></label><label class="field" style="margin-top:8px">Who sits here<select class="input" name="who"><option value="__open" ${isOpen ? "selected" : ""}>Open seat (hiring)</option>${people.map((p) => `<option value="${p.id}" ${!isOpen && p.id === id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label><label class="field" style="margin-top:8px">Roles, one per line<textarea class="input" name="roles" rows="5">${esc(roles.join("\n"))}</textarea></label><div class="field" style="margin-top:8px">Fit<div class="row" style="gap:12px">${["Gets it", "Wants it", "Capacity"].map((l, i) => `<label class="row" style="gap:5px;font-size:12.5px;color:var(--body)"><input type="checkbox" name="f${i}" ${fit[i] ? "checked" : ""}>${l}</label>`).join("")}</div></div><div class="row" style="margin-top:10px"><button class="btn primary sm">Save</button><button class="btn ghost sm" type="button" data-act="editSeat" data-id="">Cancel</button></div></form>`;
+    return `<button class="seat ${tier} ${isOpen ? "vacant" : ""} ${E ? "open" : ""}" data-act="${E ? "editSeat" : "seatToggle"}" data-id="${slot}">
+      <div class="seat-h">${isOpen ? `<span class="sav vac">${ic("plus")}</span>` : `<span class="sav">${initials(P[id].name)}</span>`}<div><div class="role">${esc(title)}</div><div class="who">${isOpen ? `<span class="tag acc">Open seat</span>` : esc(P[id].name)}</div></div>${E ? `<span class="kbd edit">Edit</span>` : `<span class="rc">${roles.length}</span>`}</div>
+      <ul>${roles.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${isOpen ? "" : fitRow(fit)}</button>`; };
+  const extra = (x) => `<div class="seat sm vacant ${E ? "open" : ""}"><div class="seat-h"><span class="sav vac">${ic("plus")}</span><div><div class="role">${esc(x.title)}</div><div class="who"><span class="tag acc">Open seat</span></div></div>${E ? `<button class="btn sm ghost" data-act="seatRemove" data-id="${x.id}" title="Remove this seat">${ic("x")}</button>` : `<span class="rc">${x.roles.length}</span>`}</div><ul style="display:block">${x.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`;
+  const addForm = (parent) => E ? (S.ui.addSeat === parent ? `<form class="seat sm open editing" data-form="seatAdd" data-parent="${parent}"><label class="field">New seat<input class="input" name="title" placeholder="Seat title" required></label><label class="field" style="margin-top:8px">Roles, one per line<textarea class="input" name="roles" rows="3" placeholder="Up to five"></textarea></label><div class="row" style="margin-top:10px"><button class="btn primary sm">Add open seat</button><button class="btn ghost sm" type="button" data-act="seatAddOpen" data-id="">Cancel</button></div></form>` : `<button class="seat-add" data-act="seatAddOpen" data-id="${parent}">${ic("plus")} Add a seat</button>`) : "";
+  const col = (head, kids) => `<div class="lane" style="--lane:${DEPT[head][1]}"><div class="lane-h">${esc(DEPT[head][0])}</div>${seat(head)}<div class="subs">${kids.map((k) => seat(k, "sm")).join("")}${S.extraSeats.filter((x) => x.parent === head).map(extra).join("")}${addForm(head)}</div></div>`;
+  const all = Object.keys(S.seatTitles), openN = all.filter((s) => S.openSeats[s]).length + S.extraSeats.length, total = all.length + S.extraSeats.length, watch = all.filter((s) => !S.openSeats[s] && (S.fit[s] || [1, 1, 1]).includes(0)).length;
+  return head(esc(S.labels.roles), E ? "Editing. Click a seat to rename it, change who sits in it, or mark it open. Add a seat under any department." : "Structure first, people second. Every seat has its roles and one name. Open seats show what you're hiring for. Click any seat to see its roles.", `<button class="btn ${E ? "primary" : ""}" data-act="ui" data-k="editRoles">${E ? "Done editing" : "Edit structure"}</button>`)
+    + figs([{ v: total, l: "seats" }, { v: total - openN, l: "filled", c: "good" }, { v: openN, l: "open, hiring", c: openN ? "warn" : "" }, { v: watch, l: "fit to talk about", c: watch ? "bad" : "good" }])
+    + `<div class="tree"><div class="lead-pair">${seat("dw", "top")}<div class="vline"></div>${seat("mb", "top")}</div>
+      <div class="branch">${col("lc", ["cn", "sp", "bt"])}${col("to", ["af", "dh", "ra"])}${col("pr", ["nw"])}${col("jr", ["ko"])}</div></div>`;
 }
 function renderConsole() {
   const health = (c) => Math.round(c.rating * 4 + c.todo * .25 + c.num * .2 + c.pri * .15);
@@ -1891,7 +1986,11 @@ const ACT = {
   homePri(el) { const p = S.teams[el.dataset.team].priorities.find((x) => x.id === el.dataset.id); if (p) p.status = el.dataset.s; },
   signout() { if (S.tour.on) tourStop(); try { localStorage.removeItem(AUTH_KEY); } catch (e) {} people.forEach((p) => { if (p.orig) { p.name = p.orig; delete p.orig; } }); S.userSeat = null; lock(); return false; },
   ui(el) { S.ui[el.dataset.k] = !S.ui[el.dataset.k]; if (el.dataset.k === "editRoles") S.ui.editSeat = null; },
+  calOutlook(el) { window.open(outlookUrl(calEvent(el.dataset.k, el.dataset.id)), "_blank", "noopener"); toast("Opening Outlook with the meeting filled in"); return false; },
+  calIcs(el) { if (el.dataset.k === "all") icsDownload("weekly-meetings.ics", S.order.map((id) => calEvent("team", id))); else { const e = calEvent(el.dataset.k, el.dataset.id); icsDownload(e.subject.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".ics", [e]); } return false; },
   editSeat(el) { S.ui.editSeat = el.dataset.id || null; },
+  seatAddOpen(el) { S.ui.addSeat = el.dataset.id || null; },
+  seatRemove(el) { S.extraSeats = (S.extraSeats || []).filter((x) => x.id !== el.dataset.id); toast("Seat removed"); },
   print() { window.print(); return false; },
   nextWeek() {
     if (!confirm("Roll the whole company to next week? Meetings reset, done to-dos are archived, open ones carry over, and every number gets a new blank column.")) return false;
@@ -1967,8 +2066,10 @@ document.addEventListener("submit", (e) => {
     S.order.push(id); S.ui.addTeam = false; toast(`${d.get("name")} created. Add its numbers and priorities from the team's pages.`); }
   else if (f.dataset.form === "seatEdit") { const slot = f.dataset.id, who = d.get("who"), roles = (d.get("roles") || "").split("\n").map((x) => x.trim()).filter(Boolean);
     S.seatTitles[slot] = d.get("seat"); S.seats[slot] = roles; S.fit[slot] = [0, 1, 2].map((i) => d.get("f" + i) ? 1 : 0);
+    S.openSeats = S.openSeats || {}; if (who === "__open") { S.openSeats[slot] = true; S.ui.editSeat = null; toast("Marked as an open seat"); render(); return; } delete S.openSeats[slot];
     const prev = S.holder[slot]; if (who !== prev) { const other = Object.keys(S.holder).find((k) => S.holder[k] === who); if (other) S.holder[other] = prev; S.holder[slot] = who; }
     Object.entries(S.holder).forEach(([s, w]) => { P[w].seat = S.seatTitles[s]; }); S.ui.editSeat = null; toast("Seat updated"); }
+  else if (f.dataset.form === "seatAdd") { S.extraSeats = S.extraSeats || []; S.extraSeats.push({ id: uid(), title: d.get("title").trim(), parent: f.dataset.parent, roles: (d.get("roles") || "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 5) }); S.ui.addSeat = null; toast("Open seat added"); }
   else if (f.dataset.form === "msg") { S.ui.msgOpen = false; toast("Message sent to Rachel"); }
 
   render();
