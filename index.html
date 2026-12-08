@@ -1620,16 +1620,16 @@ const NAV = [
   ["home", "Home"],
   ["grp", "This week"], ["meet", "meet"], ["num", "num"], ["pri", "pri"], ["todo", "todo"], ["issue", "issue"], ["head", "head"],
   ["grp", "Company"], ["company", "All teams"], ["vision", "vision"], ["roles", "roles"], ["q11", "q11"], ["coach", "Coach tools"],
-  ["grp", "Practice"], ["console", "Implementer console"], ["integrations", "Integrations"], ["settings", "Settings"],
+  ["grp", "Admin"], ["integrations", "Integrations"], ["settings", "Settings"],
 ];
 const ICONS = { home: "home", meet: "meet", num: "num", pri: "pri", todo: "todo", issue: "issue", head: "head", company: "company", vision: "vision", roles: "roles", coach: "whistle", q11: "q11", console: "console", integrations: "bolt", settings: "set" };
 
 /* ---------- access levels (v30) ---------- */
 const VIEWS = { lead: ["Senior leadership", "Sees every team, every number, fit ratings, and settings."], dept: ["Department leader", "Sees their own team, the plan, and fit ratings for their direct reports only."], member: ["Team member", "Sees their own to-dos, their team's meeting and numbers, and the plan. No ratings, no other teams."], coach: ["Outside coach", "Sees what leadership shares: meetings, the plan, and coach tools. Access can be switched off at any time."] };
-const VIEW_ROUTES = { lead: null, dept: ["home", "meet", "num", "pri", "todo", "issue", "head", "vision", "roles", "q11"], member: ["home", "meet", "num", "pri", "todo", "issue", "head", "vision", "roles"], coach: ["home", "meet", "num", "pri", "todo", "issue", "head", "company", "vision", "roles", "coach", "console"] };
+const VIEW_ROUTES = { lead: null, dept: ["home", "meet", "num", "pri", "todo", "issue", "head", "vision", "roles", "q11"], member: ["home", "meet", "num", "pri", "todo", "issue", "head", "vision", "roles"], coach: ["home", "meet", "num", "pri", "todo", "issue", "head", "company", "vision", "roles", "coach"] };
 const viewAs = () => (S.ui && S.ui.viewAs) || "lead";
 const acc0 = () => (S.access = S.access || { coachOn: true, coachFit: false });
-const canRoute = (r) => { const v = viewAs(); if (typeof mods === "function" && mods()[r] === false) return false; if (v === "coach" && !acc0().coachOn) return r === "home"; return !VIEW_ROUTES[v] || VIEW_ROUTES[v].includes(r); };
+const canRoute = (r) => { const v = viewAs(); if (r === "console") return false; if (typeof mods === "function" && mods()[r] === false) return false; if (v === "coach" && !acc0().coachOn) return r === "home"; return !VIEW_ROUTES[v] || VIEW_ROUTES[v].includes(r); };
 const HOME_TEAM = "ops", MY_REPORTS = ["af", "dh", "ra"];
 const viewTeams = () => (["dept", "member"].includes(viewAs()) && S.teams[HOME_TEAM] ? [HOME_TEAM] : S.order);
 const fitOK = (slot) => { const v = viewAs(); return v === "lead" || (v === "coach" && acc0().coachFit) || (v === "dept" && MY_REPORTS.includes(slot)); };
@@ -1686,6 +1686,7 @@ function renderTop() {
   if (!S.tour.on) $("#top-actions").insertAdjacentHTML("afterbegin", `<label class="viewas ${viewAs() !== "lead" ? "on" : ""}" title="Preview what each access level sees">${ic("lock")}<span>View as</span><select data-viewas>${Object.entries(VIEWS).map(([k, v]) => `<option value="${k}" ${k === viewAs() ? "selected" : ""}>${v[0]}</option>`).join("")}</select></label>`);
 }
 function render() {
+  if (S.route === "console") { S.route = "home"; try { history.replaceState(null, "", "#home"); } catch (e) {} }
   applyBrand(); renderNav(); renderTop();
   $("#app").classList.toggle("presenting", presenting());
   const R = { home: renderHome, meet: renderMeet, num: renderNumbers, pri: renderPriorities, issue: renderIssues, todo: renderTodos, head: renderHeadlines, company: renderCompany, vision: renderVision, roles: renderRoles, q11: renderQ11, coach: renderCoach, integrations: renderIntegrations, console: renderConsole, settings: renderSettings };
@@ -2020,7 +2021,7 @@ function renderCoach() {
   return head("Coach tools", `A shared space between ${esc(S.company)} and your coach. Session prep, handouts, whiteboards, and the notes your coach leaves after each session live here, not in someone's inbox.`)
     + `<div class="coach-h">
       <div class="card"><div class="card-b"><div class="coach-id"><span class="av">${initials(c.name)}</span><div><b>${esc(c.name)}</b><span>${esc(c.title)}, ${esc(c.firm)}. Working with ${esc(S.company)} since ${esc(c.since)}.</span></div></div>
-        <div class="row" style="margin-top:16px;gap:8px"><button class="btn sm ${S.ui.msgOpen ? "primary" : ""}" data-act="ui" data-k="msgOpen">${ic("mail")} Message Rachel</button><button class="btn sm ${S.ui.bookOpen ? "primary" : ""}" data-act="ui" data-k="bookOpen">Book a check-in</button><a class="btn sm ghost" href="#console">See what Rachel sees</a></div>
+        <div class="row" style="margin-top:16px;gap:8px"><button class="btn sm ${S.ui.msgOpen ? "primary" : ""}" data-act="ui" data-k="msgOpen">${ic("mail")} Message Rachel</button><button class="btn sm ${S.ui.bookOpen ? "primary" : ""}" data-act="ui" data-k="bookOpen">Book a check-in</button></div>
         ${S.ui.msgOpen ? `<form data-form="msg" style="margin-top:14px"><textarea class="input" name="m" rows="3" placeholder="Rachel, before Tuesday..." required></textarea><div class="row" style="margin-top:8px"><button class="btn primary sm">Send</button><span class="kbd">Goes to Rachel by email and shows in her console.</span></div></form>` : ""}
         ${S.ui.bookOpen ? `<div style="margin-top:14px"><div class="kbd" style="margin-bottom:8px">Rachel's open 30-minute slots this week</div><div class="row">${_slots().map((s) => `<button class="btn sm ${c.booked === s ? "primary" : ""}" data-act="book" data-s="${s}">${s}</button>`).join("")}</div>${c.booked ? `<div class="kbd" style="margin-top:8px">Booked. Invite sent to you and Rachel for ${esc(c.booked)}.</div>` : ""}</div>` : ""}</div></div>
       <div class="card"><div class="card-b"><div class="next"><div class="cal"><b>${_M[_D(c.next.n || 21).getMonth()].toUpperCase()}</b><span>${_D(c.next.n || 21).getDate()}</span></div><div class="txt"><b>${esc(c.next.what)}</b>${esc(c.next.when)}, ${esc(c.next.time)}<br>${esc(c.next.where)}<br><span class="kbd">Last session ${esc(c.last)}</span></div></div><div class="tcal" style="margin-top:14px">${ic("cal")}<span>Put the session on everyone's calendar</span>${calBtns("coach", "")}</div></div></div>
