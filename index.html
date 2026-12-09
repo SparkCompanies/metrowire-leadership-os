@@ -1055,6 +1055,77 @@ textarea.input{width:100%; font-family:inherit; line-height:1.5}
 .item .seg2{margin-right:0}
 .item .txt .input{width:100%}
 
+
+/* ============ v35: lighter hero + banners, movable home widgets ============ */
+.hero{color:var(--ink); padding:20px 24px 18px; border-radius:18px; border:1px solid var(--line-2);
+  background:radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, var(--acc) 10%, transparent), transparent 70%), linear-gradient(115deg, color-mix(in srgb, var(--navy) 7%, var(--surface)) 0%, var(--surface) 60%);
+  box-shadow:var(--e1), var(--hl)}
+.hero::after{display:none}
+.hero::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg, var(--navy), var(--acc)); z-index:1}
+.hero-date{color:var(--muted); margin-bottom:4px}
+.hero h1{font-size:28px; color:var(--ink)}
+.hero p{margin-top:6px; font-size:14px; color:var(--body)}
+.hero p b{color:var(--ink)}
+.hero-next{min-width:290px; padding:12px 14px 12px 16px; background:var(--surface); border:1px solid var(--line-2); box-shadow:var(--e1); backdrop-filter:none}
+.hero-next .lbl{color:var(--muted)} .hero-next b{color:var(--ink); font-size:17px} .hero-next .when{color:var(--body)}
+.hero-next .btn.onp{background:var(--surface-2); color:var(--navy); border-color:var(--line); margin-top:8px}
+.hero-stats{margin-top:16px; gap:10px}
+.hs{display:flex; align-items:baseline; gap:8px; padding:9px 12px; background:color-mix(in srgb, var(--surface-2) 70%, transparent); border:1px solid var(--line-2)}
+.hs b{font-size:22px; color:var(--ink)} .hs span{margin-top:0; color:var(--muted)}
+.hs.bad b{color:var(--bad)} .hs.good b{color:var(--good)}
+.page-head.banner{color:var(--ink); padding:18px 24px; border-radius:18px; border:1px solid var(--line-2);
+  background:radial-gradient(480px 200px at 100% 0%, color-mix(in srgb, var(--acc) 10%, transparent), transparent 70%), linear-gradient(115deg, color-mix(in srgb, var(--navy) 7%, var(--surface)) 0%, var(--surface) 60%);
+  box-shadow:var(--e1), var(--hl)}
+.page-head.banner::after{content:""; position:absolute; inset:0 auto 0 0; width:5px; background:linear-gradient(180deg, var(--navy), var(--acc)); background-size:auto; -webkit-mask-image:none; mask-image:none}
+.page-head.banner h1{color:var(--ink); font-size:26px}
+.page-head.banner .lede{color:var(--body); font-size:13.5px}
+.page-head.banner .eyebrow{color:var(--navy); background:color-mix(in srgb, var(--navy) 8%, var(--surface)); border-color:color-mix(in srgb, var(--navy) 18%, transparent)}
+.page-head.banner .eyebrow::before{background:var(--acc)}
+.page-head.banner .btn{background:var(--surface); color:var(--ink); border-color:var(--line); box-shadow:var(--e1); backdrop-filter:none}
+.page-head.banner .btn:hover{background:var(--surface-2)}
+.page-head.banner .btn.primary{background:linear-gradient(180deg, color-mix(in srgb, var(--navy) 88%, #fff), var(--navy)); color:var(--on-primary); border-color:transparent}
+.page-head.banner .seg2{background:var(--line-2)}
+.page-head.banner .seg2 button{color:var(--muted)}
+.page-head.banner .seg2 button.on{background:var(--surface); color:var(--ink)}
+.home-bar{display:flex; align-items:center; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin:-4px 0 12px}
+.home-bar .btn svg{width:14px; height:14px}
+.home-bar.on{justify-content:flex-start; padding:10px 12px; border-radius:14px; background:color-mix(in srgb, var(--navy) 6%, var(--surface)); border:1px dashed color-mix(in srgb, var(--navy) 35%, transparent)}
+.hb-t{display:flex; align-items:center; gap:8px; flex:1; min-width:240px; font-size:13px; color:var(--body)}
+.hb-t svg{width:14px; height:14px; color:var(--navy)}
+.hb-hid{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; color:var(--muted)}
+.chip-add{display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; color:var(--navy); background:var(--surface); border:1px solid var(--line)}
+.chip-add svg{width:12px; height:12px}
+.hz{display:flex; flex-direction:column; gap:18px; min-width:0}
+.hz-top{margin-bottom:18px}
+.hz-top:empty{display:none}
+.hz .figures{margin-bottom:0}
+.hz .pulse-h{margin-top:0}
+.hz.edit{min-height:90px; padding:8px; margin:-8px; border-radius:16px}
+.hz.edit.over{background:color-mix(in srgb, var(--navy) 6%, transparent)}
+.hz-drop{display:grid; place-items:center; min-height:56px; border-radius:14px; border:1.5px dashed var(--line); font-size:12.5px; color:var(--muted)}
+.hz.over .hz-drop{border-color:var(--navy); color:var(--navy)}
+.hw{position:relative; min-width:0}
+.hw.edit{border-radius:18px; padding:0 0 4px; outline:1.5px dashed color-mix(in srgb, var(--navy) 35%, transparent); outline-offset:4px; cursor:grab; background:color-mix(in srgb, var(--navy) 3%, transparent)}
+.hw.edit .hw-body{pointer-events:none; user-select:none; max-height:260px; overflow:hidden; -webkit-mask-image:linear-gradient(180deg, #000 70%, transparent); mask-image:linear-gradient(180deg, #000 70%, transparent)}
+.hw.dragging{opacity:.4}
+.hw.over-b::before,.hw.over-a::after{content:""; position:absolute; left:0; right:0; height:4px; border-radius:4px; background:var(--navy); z-index:5}
+.hw.over-b::before{top:-12px} .hw.over-a::after{bottom:-12px}
+.hw-bar{display:flex; align-items:center; gap:8px; padding:6px 6px 8px 8px}
+.hw-bar b{flex:1; font-size:13px; color:var(--ink)}
+.hw-grip svg{width:16px; height:16px; color:var(--muted)}
+.hw-tools{display:flex; gap:4px}
+.hw-tools button{display:grid; place-items:center; width:28px; height:28px; border-radius:8px; color:var(--body); background:var(--surface); border:1px solid var(--line-2); cursor:pointer}
+.hw-tools button:hover:not(:disabled){color:var(--navy); border-color:var(--navy)}
+.hw-tools button:disabled{opacity:.35; cursor:default}
+.hw-tools svg{width:14px; height:14px}
+@media (max-width:820px){ .hero h1{font-size:24px} .page-head.banner h1{font-size:22px} }
+@media print{ .home-bar{display:none} }
+
+
+.hw-ghost{position:fixed; z-index:9999; pointer-events:none; transform:translate(-20%, -50%) rotate(-2deg); padding:10px 16px; border-radius:12px; font-size:13.5px; font-weight:700; color:var(--on-primary); background:var(--navy); box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+body.hw-dragging, body.hw-dragging *{cursor:grabbing!important; user-select:none}
+.hw.edit .hw-bar{touch-action:none}
+
 </style>
 </head>
 <body>
@@ -1071,7 +1142,7 @@ textarea.input{width:100%; font-family:inherit; line-height:1.5}
   <symbol id="ic-console" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
   <symbol id="ic-set" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
-  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="ic-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol><symbol id="ic-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></symbol><symbol id="ic-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 7.6C4.2 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4.2-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="ic-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -1420,7 +1491,7 @@ const teamDue = (t) => shortDate(addDays(teamDate(t), 7));
 const reseedDues = () => S.order.forEach((id) => S.teams[id].todos.forEach((x) => { if (!x.fromMeeting && /^(Sep|Aug) /.test(x.due || "")) x.due = shortDate(teamDate(S.teams[id])); }));
 const weekOfLabel = () => `Week of ${shortDate(weekStart())}, ${weekStart().getFullYear()}`;
 /* ---------------- persistence (per browser) ---------------- */
-const SAVE_KEY = "mwc-los-demo-v17";
+const SAVE_KEY = "mwc-los-demo-v18";
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ S }, (k, v) => v instanceof Set ? { __set: [...v] } : v)); } catch (e) {} }
 function load() {
   try { const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
@@ -1935,6 +2006,25 @@ function renderHome() {
   const teamTag = (t) => `<span class="team-tag">${t === "personal" ? "Personal" : esc(S.teams[t].short)}</span>`;
   const todoRow = (x) => `<div class="item hasm"><button class="check ${x.done ? "on" : ""}" data-act="homeTodo" data-team="${x.team}" data-id="${x.id}">${x.done ? ic("check") : ""}</button><div class="txt ${x.done ? "done" : ""}"><div>${esc(x.text)}</div><div class="meta">Due ${esc(x.due)}</div></div>${teamTag(x.team)}${x.team === "personal" ? rowMenu("personal", x.id) : rowMenu("todo", x.id, x.team)}</div>`;
   const offP = pris.filter((p) => p.status === "off").length, offN = nums.filter((n) => !ok(n, n.vals[12])).length, live = next && next.meeting.started && !next.meeting.finished;
+  const W = {
+    pulse: () => (() => { const tm = (next || T()), N = tm.numbers, onG = N.filter((n) => ok(n, n.vals[12])).length, wk = Array.from({ length: 13 }, (_, i) => N.filter((n) => ok(n, n.vals[i])).length), dn = tm.todos.filter((x) => x.done).length, pOn = tm.priorities.filter((p) => p.status !== "off").length, rt = tm.ratings, avgR = (rt.reduce((a, b) => a + b, 0) / rt.length).toFixed(1);
+      return `<div class="pulse-h"><b>${esc(tm.name)} pulse</b><span>How the team is running this week</span></div>` + figs([{ v: dn, s: "/" + tm.todos.length, l: "to-dos done", g: ring(pctOf(dn, tm.todos.length), "var(--good)") }, { v: onG, s: "/" + N.length, l: "numbers on goal", g: spark(wk, "var(--navy)", 110, 40) }, { v: pOn, s: "/" + tm.priorities.length, l: "priorities on track", g: ring(pctOf(pOn, tm.priorities.length), "var(--acc)") }, { v: avgR, l: "meeting rating, 8 weeks", g: spark(rt, "var(--acc)", 110, 40) }]); })(),
+    todos: () => `<div class="card"><div class="card-h"><h2>My to-dos</h2><span class="kbd">${open.length} open</span></div><div class="card-b">
+          <form class="row" data-form="homeTodo" style="margin-bottom:10px"><input class="input" name="text" placeholder="Add a to-do" style="flex:1;min-width:200px" required><select class="input" name="team" style="width:170px"><option value="personal">Personal</option>${teams.map((t) => `<option value="${t}">${esc(S.teams[t].name)}</option>`).join("")}</select><button class="btn">${ic("plus")} Add</button></form>
+          <div class="tabs"><button class="${tab === "open" ? "on" : ""}" data-act="homeTab" data-t="open">Active (${open.length})</button><button class="${tab === "done" ? "on" : ""}" data-act="homeTab" data-t="done">Completed (${done.length})</button></div>
+          <div class="list">${shown.map(todoRow).join("") || `<div class="empty">${tab === "open" ? "Nothing open. Add one above or solve an issue in a meeting." : "Nothing completed yet this week."}</div>`}</div></div></div>`,
+    pris: () => `<div class="card"><div class="card-h"><h2>My ${esc(S.labels.pri).toLowerCase()}</h2><span class="kbd">${_QN()}</span></div><div class="card-b list">${pris.map((p) => `<div class="item"><span class="dot ${p.status === "on" || p.status === "done" ? "good" : "bad"}"></span><div class="txt"><div>${esc(p.title)}</div><div class="meta">${p.milestones.filter((m) => m[1]).length} of ${p.milestones.length} milestones</div></div>${p.teams.map(teamTag).join("")}<div class="bar" style="width:70px"><i style="width:${p.milestones.filter((m) => m[1]).length / p.milestones.length * 100}%"></i></div>${p.status === "done" ? `<span class="tag acc">Done</span>` : `<button class="btn sm ${p.status === "on" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="on" style="${p.status === "on" ? "border-color:var(--good);color:var(--good)" : ""}">On</button><button class="btn sm ${p.status === "off" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="off" style="${p.status === "off" ? "border-color:var(--bad);color:var(--bad)" : ""}">Off</button>`}</div>`).join("") || `<div class="empty">No priorities in your name this quarter.</div>`}</div></div>`,
+    issues: () => `<div class="card"><div class="card-h"><h2>My ${esc(S.labels.issue).toLowerCase()}</h2><span class="kbd">${issues.length} open</span></div><div class="card-b list">${issues.map((i) => `<div class="item">${i.rank ? `<span class="rank on">${i.rank}</span>` : `<span class="rank"></span>`}<div class="txt">${esc(i.text)}</div>${teamTag(i.team)}<button class="btn sm ghost" data-act="openTeam" data-team="${i.team}">Open</button></div>`).join("") || `<div class="empty">Nothing on your name. Good week.</div>`}</div></div>`,
+    nums: () => `<div class="card"><div class="card-h"><h2>My numbers</h2><span class="kbd">Type this week's</span></div><div class="card-b">${nums.map((n) => `<div class="mynum"><div class="n">${esc(n.name)}<small>${esc(S.teams[n.team].short)}, goal ${n.dir === ">=" ? "≥" : "≤"} ${fmt(n.goal, n.unit)}</small></div><input class="input ${ok(n, n.vals[12]) ? "good" : "bad"}" type="number" step="any" value="${n.vals[12]}" data-num="${n.team}:${n.id}" aria-label="This week">${spark(n.vals, ok(n, n.vals[12]) ? "var(--good)" : "var(--bad)", 110, 36, n.goal)}</div>`).join("") || `<div class="empty">You don't own a measurable yet.</div>`}</div></div>`,
+    seat: () => `<div class="card seatcard"><div class="card-h"><h2>My seat</h2><a class="kbd" href="#roles" style="text-decoration:none">${esc(S.labels.roles)}</a></div><div class="card-b"><div class="role">${esc(P[me].seat)}</div><ul>${roles.map((r) => `<li>${esc(r)}</li>`).join("") || "<li>No roles listed yet</li>"}</ul><div class="fit" style="display:flex;gap:4px;align-items:center;font-size:12px;color:var(--muted)">Fit ${fit.map((f) => `<span class="dot ${f ? "good" : "bad"}"></span>`).join("")} <span style="margin-left:4px">gets it, wants it, capacity</span></div></div></div>`,
+    values: () => `<div class="card"><div class="card-h"><h2>Core values</h2><a class="kbd" href="#vision" style="text-decoration:none">${esc(S.labels.vision)}</a></div><div class="card-b"><ol class="vals">${S.values.map((v) => `<li>${esc(v)}</li>`).join("")}</ol></div></div>`,
+    meets: () => `<div class="card meets"><div class="card-h"><h2>My meetings</h2><span class="kbd">This week</span></div><div class="card-b list">${teams.map((t) => S.teams[t]).sort((a, b) => a.dayIdx - b.dayIdx).map((t) => `<div class="item"><span class="day">${t.day.slice(0, 3)}</span><div class="txt"><div>${esc(t.name)}</div><div class="meta">${esc(t.time)}${t.meeting.finished ? `, rated ${t.meeting.rating || t.lastRating}` : t.meeting.started ? ", in progress" : `, last rated ${t.lastRating}`}</div></div><button class="btn sm" data-act="openTeam" data-team="${t.id}">${t.meeting.started && !t.meeting.finished ? "Rejoin" : "Open"}</button></div>`).join("") || `<div class="empty">You're not on a team yet. Add yourself in Settings.</div>`}</div></div>`,
+    q11: () => `<div class="card" ><div class="card-h"><h2>${esc(S.labels.q11)}</h2><a class="kbd" href="#q11" style="text-decoration:none">Open</a></div><div class="card-b" style="font-size:14px;color:var(--body)">${asLead.length ? `<div>As a leader: <b style="color:var(--ink)">${asLead.filter((p) => p.done).length} of ${asLead.length}</b> held this quarter${asLead.some((p) => !p.done) ? `. Still to have: ${asLead.filter((p) => !p.done).map((p) => first(S.holder[p.report] || p.report)).join(", ")}.` : "."}</div>` : ""}${asRep ? `<div style="margin-top:6px">Yours with ${esc(first(S.holder[asRep.leader] || asRep.leader))}: ${asRep.done ? `<span class="tag good">held ${esc(asRep.done)}</span>` : `<span class="tag gray">not yet</span>`}</div>` : ""}${!asLead.length && !asRep ? `<div class="kbd">No conversations on your calendar this quarter.</div>` : ""}</div></div>` };
+  const LBL = { pulse: `${esc((next || T()).name)} pulse`, todos: "My to-dos", pris: `My ${esc(S.labels.pri).toLowerCase()}`, issues: `My ${esc(S.labels.issue).toLowerCase()}`, nums: "My numbers", seat: "My seat", values: "Core values", meets: "My meetings", q11: esc(S.labels.q11) };
+  const LY = homeLayout(), E = !!S.ui.homeEdit, avail = (k) => W[k] && !(k === "q11" && mods().q11 === false);
+  const tools = (k, z, i, n) => `<div class="hw-bar"><span class="hw-grip" title="Drag to move">${ic("grip")}</span><b>${LBL[k]}</b><span class="hw-tools"><button data-act="hwMove" data-id="${k}" data-k="up" title="Move up" ${i === 0 ? "disabled" : ""}>${ic("up")}</button><button data-act="hwMove" data-id="${k}" data-k="down" title="Move down" ${i === n - 1 ? "disabled" : ""}>${ic("down")}</button><button data-act="hwMove" data-id="${k}" data-k="side" title="${z === "left" ? "Move to the right column" : z === "right" ? "Move to the left column" : "Move into the columns"}">${ic("swap")}</button><button data-act="hwMove" data-id="${k}" data-k="hide" title="Hide this widget">${ic("eyeoff")}</button></span></div>`;
+  const zone = (z) => { const list = LY[z].filter(avail); return `<div class="hz hz-${z} ${E ? "edit" : ""}" data-zone="${z}">${list.map((k, i) => `<div class="hw ${E ? "edit" : ""}" data-w="${k}">${E ? tools(k, z, i, list.length) : ""}<div class="hw-body">${W[k]()}</div></div>`).join("")}${E ? `<div class="hz-drop">${list.length ? "Drop here" : "Drop a widget here"}</div>` : ""}</div>`; };
+  const hid = LY.hidden.filter(avail);
   return `<section class="hero">
       <div class="hero-top">
         <div class="hero-l"><div class="hero-date">${esc(longDate(todayD()))}</div><h1>${hi}, ${esc(name.split(" ")[0])}.</h1><p>You hold the <b>${esc(P[me].seat)}</b> seat${teams.length ? ` on ${teams.map((t) => `<b>${esc(S.teams[t].name)}</b>`).join(" and ")}` : ""}.</p></div>
@@ -1948,26 +2038,28 @@ function renderHome() {
       </div>
     </section>
     ${S.ui.tourHide ? "" : `<div class="tour-strip"><span class="av">RK</span><div class="ts-t"><b>${S.tour.done ? "Take the tour again" : "New here? Let Rachel show you around."}</b> <span>Three minutes, and she hands you the mouse.</span></div><button class="btn sm" data-act="tourQuick">${ic("play")} Quick tour</button><button class="btn sm ghost" data-act="tourStart">Full tour</button><button class="x" data-act="tourHide" aria-label="Hide">${ic("x")}</button></div>`}
-    ${(() => { const tm = (next || T()), N = tm.numbers, onG = N.filter((n) => ok(n, n.vals[12])).length, wk = Array.from({ length: 13 }, (_, i) => N.filter((n) => ok(n, n.vals[i])).length), dn = tm.todos.filter((x) => x.done).length, pOn = tm.priorities.filter((p) => p.status !== "off").length, rt = tm.ratings, avgR = (rt.reduce((a, b) => a + b, 0) / rt.length).toFixed(1);
-      return `<div class="pulse-h"><b>${esc(tm.name)} pulse</b><span>How the team is running this week</span></div>` + figs([{ v: dn, s: "/" + tm.todos.length, l: "to-dos done", g: ring(pctOf(dn, tm.todos.length), "var(--good)") }, { v: onG, s: "/" + N.length, l: "numbers on goal", g: spark(wk, "var(--navy)", 110, 40) }, { v: pOn, s: "/" + tm.priorities.length, l: "priorities on track", g: ring(pctOf(pOn, tm.priorities.length), "var(--acc)") }, { v: avgR, l: "meeting rating, 8 weeks", g: spark(rt, "var(--acc)", 110, 40) }]); })()}
-    <div class="grid g21">
-      <div>
-        <div class="card"><div class="card-h"><h2>My to-dos</h2><span class="kbd">${open.length} open</span></div><div class="card-b">
-          <form class="row" data-form="homeTodo" style="margin-bottom:10px"><input class="input" name="text" placeholder="Add a to-do" style="flex:1;min-width:200px" required><select class="input" name="team" style="width:170px"><option value="personal">Personal</option>${teams.map((t) => `<option value="${t}">${esc(S.teams[t].name)}</option>`).join("")}</select><button class="btn">${ic("plus")} Add</button></form>
-          <div class="tabs"><button class="${tab === "open" ? "on" : ""}" data-act="homeTab" data-t="open">Active (${open.length})</button><button class="${tab === "done" ? "on" : ""}" data-act="homeTab" data-t="done">Completed (${done.length})</button></div>
-          <div class="list">${shown.map(todoRow).join("") || `<div class="empty">${tab === "open" ? "Nothing open. Add one above or solve an issue in a meeting." : "Nothing completed yet this week."}</div>`}</div></div></div>
-        <div class="card" style="margin-top:18px"><div class="card-h"><h2>My ${esc(S.labels.pri).toLowerCase()}</h2><span class="kbd">${_QN()}</span></div><div class="card-b list">${pris.map((p) => `<div class="item"><span class="dot ${p.status === "on" || p.status === "done" ? "good" : "bad"}"></span><div class="txt"><div>${esc(p.title)}</div><div class="meta">${p.milestones.filter((m) => m[1]).length} of ${p.milestones.length} milestones</div></div>${p.teams.map(teamTag).join("")}<div class="bar" style="width:70px"><i style="width:${p.milestones.filter((m) => m[1]).length / p.milestones.length * 100}%"></i></div>${p.status === "done" ? `<span class="tag acc">Done</span>` : `<button class="btn sm ${p.status === "on" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="on" style="${p.status === "on" ? "border-color:var(--good);color:var(--good)" : ""}">On</button><button class="btn sm ${p.status === "off" ? "" : "ghost"}" data-act="homePri" data-team="${p.team}" data-id="${p.id}" data-s="off" style="${p.status === "off" ? "border-color:var(--bad);color:var(--bad)" : ""}">Off</button>`}</div>`).join("") || `<div class="empty">No priorities in your name this quarter.</div>`}</div></div>
-        <div class="card" style="margin-top:18px"><div class="card-h"><h2>My ${esc(S.labels.issue).toLowerCase()}</h2><span class="kbd">${issues.length} open</span></div><div class="card-b list">${issues.map((i) => `<div class="item">${i.rank ? `<span class="rank on">${i.rank}</span>` : `<span class="rank"></span>`}<div class="txt">${esc(i.text)}</div>${teamTag(i.team)}<button class="btn sm ghost" data-act="openTeam" data-team="${i.team}">Open</button></div>`).join("") || `<div class="empty">Nothing on your name. Good week.</div>`}</div></div>
-      </div>
-      <div>
-        <div class="card"><div class="card-h"><h2>My numbers</h2><span class="kbd">Type this week's</span></div><div class="card-b">${nums.map((n) => `<div class="mynum"><div class="n">${esc(n.name)}<small>${esc(S.teams[n.team].short)}, goal ${n.dir === ">=" ? "≥" : "≤"} ${fmt(n.goal, n.unit)}</small></div><input class="input ${ok(n, n.vals[12]) ? "good" : "bad"}" type="number" step="any" value="${n.vals[12]}" data-num="${n.team}:${n.id}" aria-label="This week">${spark(n.vals, ok(n, n.vals[12]) ? "var(--good)" : "var(--bad)", 110, 36, n.goal)}</div>`).join("") || `<div class="empty">You don't own a measurable yet.</div>`}</div></div>
-        <div class="card seatcard" style="margin-top:18px"><div class="card-h"><h2>My seat</h2><a class="kbd" href="#roles" style="text-decoration:none">${esc(S.labels.roles)}</a></div><div class="card-b"><div class="role">${esc(P[me].seat)}</div><ul>${roles.map((r) => `<li>${esc(r)}</li>`).join("") || "<li>No roles listed yet</li>"}</ul><div class="fit" style="display:flex;gap:4px;align-items:center;font-size:12px;color:var(--muted)">Fit ${fit.map((f) => `<span class="dot ${f ? "good" : "bad"}"></span>`).join("")} <span style="margin-left:4px">gets it, wants it, capacity</span></div></div></div>
-        <div class="card" style="margin-top:18px"><div class="card-h"><h2>Core values</h2><a class="kbd" href="#vision" style="text-decoration:none">${esc(S.labels.vision)}</a></div><div class="card-b"><ol class="vals">${S.values.map((v) => `<li>${esc(v)}</li>`).join("")}</ol></div></div>
-        <div class="card meets" style="margin-top:18px"><div class="card-h"><h2>My meetings</h2><span class="kbd">This week</span></div><div class="card-b list">${teams.map((t) => S.teams[t]).sort((a, b) => a.dayIdx - b.dayIdx).map((t) => `<div class="item"><span class="day">${t.day.slice(0, 3)}</span><div class="txt"><div>${esc(t.name)}</div><div class="meta">${esc(t.time)}${t.meeting.finished ? `, rated ${t.meeting.rating || t.lastRating}` : t.meeting.started ? ", in progress" : `, last rated ${t.lastRating}`}</div></div><button class="btn sm" data-act="openTeam" data-team="${t.id}">${t.meeting.started && !t.meeting.finished ? "Rejoin" : "Open"}</button></div>`).join("") || `<div class="empty">You're not on a team yet. Add yourself in Settings.</div>`}</div></div>
-        <div class="card" style="margin-top:18px;${mods().q11 === false ? "display:none" : ""}"><div class="card-h"><h2>${esc(S.labels.q11)}</h2><a class="kbd" href="#q11" style="text-decoration:none">Open</a></div><div class="card-b" style="font-size:14px;color:var(--body)">${asLead.length ? `<div>As a leader: <b style="color:var(--ink)">${asLead.filter((p) => p.done).length} of ${asLead.length}</b> held this quarter${asLead.some((p) => !p.done) ? `. Still to have: ${asLead.filter((p) => !p.done).map((p) => first(S.holder[p.report] || p.report)).join(", ")}.` : "."}</div>` : ""}${asRep ? `<div style="margin-top:6px">Yours with ${esc(first(S.holder[asRep.leader] || asRep.leader))}: ${asRep.done ? `<span class="tag good">held ${esc(asRep.done)}</span>` : `<span class="tag gray">not yet</span>`}</div>` : ""}${!asLead.length && !asRep ? `<div class="kbd">No conversations on your calendar this quarter.</div>` : ""}</div></div>
-      </div>
-    </div>`;
+    <div class="home-bar ${E ? "on" : ""}">${E ? `<span class="hb-t">${ic("grip")} Drag widgets to rearrange, or use the arrows. Your layout saves on its own.</span>${hid.length ? `<span class="hb-hid">Hidden:${hid.map((k) => `<button class="chip-add" data-act="hwShow" data-id="${k}">${ic("plus")} ${LBL[k]}</button>`).join("")}</span>` : ""}<button class="btn sm ghost" data-act="hwReset">Reset layout</button><button class="btn sm primary" data-act="ui" data-k="homeEdit">Done</button>` : `<button class="btn sm ghost" data-act="ui" data-k="homeEdit">${ic("grip")} Customize home</button>`}</div>
+    ${zone("top")}
+    <div class="grid g21 home-g">${zone("left")}${zone("right")}</div>`;
 }
+
+const HOME_W = ["pulse", "todos", "pris", "issues", "nums", "seat", "values", "meets", "q11"];
+const HOME_DEF = { top: ["pulse"], left: ["todos", "pris", "issues"], right: ["nums", "meets", "seat", "values", "q11"], hidden: [] };
+function homeLayout() { let Y = S.homeLayout; if (!Y || !Array.isArray(Y.left)) Y = S.homeLayout = JSON.parse(JSON.stringify(HOME_DEF)); ["top", "left", "right", "hidden"].forEach((z) => { if (!Array.isArray(Y[z])) Y[z] = []; }); const seen = new Set(); ["top", "left", "right", "hidden"].forEach((z) => { Y[z] = Y[z].filter((k) => HOME_W.includes(k) && !seen.has(k) && seen.add(k)); }); HOME_W.forEach((k) => { if (!seen.has(k)) Y.right.push(k); }); return Y; }
+let hwDrag = null;
+const hwClear = () => document.querySelectorAll(".hw.over-b,.hw.over-a,.hz.over").forEach((x) => x.classList.remove("over-b", "over-a", "over"));
+function hwTarget(x, y) { const el = document.elementFromPoint(x, y), z = el && el.closest && el.closest(".hz"); if (!z) return null; const w = el.closest(".hw"); if (w && w.dataset.w !== hwDrag.k) { const r = w.getBoundingClientRect(); return { z, w, before: y < r.top + r.height / 2 }; } return { z, w: null }; }
+document.addEventListener("pointerdown", (e) => { const w = e.target.closest && e.target.closest(".hw.edit"); if (!w || e.button !== 0 || e.target.closest("button")) return; if (e.pointerType !== "mouse" && !e.target.closest(".hw-bar")) return; e.preventDefault();
+  const g = document.createElement("div"); g.className = "hw-ghost"; g.innerHTML = w.querySelector(".hw-bar b").innerHTML; document.body.appendChild(g);
+  hwDrag = { k: w.dataset.w, w, g, x0: e.clientX, y0: e.clientY, moved: false }; g.style.left = e.clientX + "px"; g.style.top = e.clientY + "px"; });
+document.addEventListener("pointermove", (e) => { if (!hwDrag) return; const d = hwDrag; if (!d.moved && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 5) return; if (!d.moved) { d.moved = true; d.w.classList.add("dragging"); document.body.classList.add("hw-dragging"); }
+  d.g.style.left = e.clientX + "px"; d.g.style.top = e.clientY + "px"; hwClear(); const t = hwTarget(e.clientX, e.clientY); if (t) { if (t.w) t.w.classList.add(t.before ? "over-b" : "over-a"); else t.z.classList.add("over"); }
+  const edge = 70, dy = e.clientY < edge ? -14 : e.clientY > innerHeight - edge ? 14 : 0; if (dy) { window.scrollBy(0, dy); const m = document.querySelector(".main"); if (m && m.scrollHeight > m.clientHeight) m.scrollBy(0, dy); } });
+function hwEnd(e, cancel) { if (!hwDrag) return; const d = hwDrag; hwDrag = null; d.g.remove(); d.w.classList.remove("dragging"); document.body.classList.remove("hw-dragging"); hwClear(); if (cancel || !d.moved) return;
+  hwDrag = d; const t = hwTarget(e.clientX, e.clientY); hwDrag = null; if (!t) return; const Y = homeLayout(), k = d.k; ["top", "left", "right", "hidden"].forEach((n) => { Y[n] = Y[n].filter((x) => x !== k); }); const dest = Y[t.z.dataset.zone]; let idx = dest.length; if (t.w && dest.includes(t.w.dataset.w)) idx = dest.indexOf(t.w.dataset.w) + (t.before ? 0 : 1); dest.splice(idx, 0, k); render(); }
+document.addEventListener("pointerup", (e) => hwEnd(e, false));
+document.addEventListener("pointercancel", (e) => hwEnd(e, true));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && hwDrag) hwEnd(e, true); });
 
 /* ---------- quarterly 1:1 ---------- */
 const slotOf = (person) => Object.keys(S.holder).find((s) => S.holder[s] === person) || person;
@@ -2269,6 +2361,10 @@ const ACT = {
   calOutlook(el) { window.open(outlookUrl(calEvent(el.dataset.k, el.dataset.id)), "_blank", "noopener"); toast("Opening Outlook with the meeting filled in"); return false; },
   calIcs(el) { if (el.dataset.k === "all") icsDownload("weekly-meetings.ics", S.order.map((id) => calEvent("team", id))); else { const e = calEvent(el.dataset.k, el.dataset.id); icsDownload(e.subject.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".ics", [e]); } return false; },
   editSeat(el) { S.ui.editSeat = el.dataset.id || null; },
+  hwMove(el) { const Y = homeLayout(), k = el.dataset.id, z = ["top", "left", "right"].find((q) => Y[q].includes(k)); if (!z) return false; const a = Y[z], i = a.indexOf(k), d = el.dataset.k;
+    if (d === "up" && i > 0) [a[i - 1], a[i]] = [a[i], a[i - 1]]; else if (d === "down" && i < a.length - 1) [a[i + 1], a[i]] = [a[i], a[i + 1]]; else if (d === "side") { a.splice(i, 1); (z === "left" ? Y.right : Y.left).unshift(k); } else if (d === "hide") { a.splice(i, 1); Y.hidden.push(k); toast("Hidden. Bring it back from the bar at the top."); } },
+  hwShow(el) { const Y = homeLayout(); Y.hidden = Y.hidden.filter((x) => x !== el.dataset.id); Y.right.unshift(el.dataset.id); },
+  hwReset() { S.homeLayout = JSON.parse(JSON.stringify(HOME_DEF)); toast("Home layout reset"); },
   setFreq(el) { S.teams[el.dataset.team].freq = el.dataset.id; toast(`${S.teams[el.dataset.team].name} now meets ${cadWord(S.teams[el.dataset.team])}`); },
   numTemplate() { fileDownload(`${T().short || "team"}-weekly-numbers.csv`, "Measurable,This week\r\n" + T().numbers.map((n) => `"${n.name}",${n.vals[12]}`).join("\r\n"), "text/csv"); toast("Template downloaded. Fill in the second column and import it."); return false; },
   notesToggle(el) { const d = (S.ui.notesDraft || [])[+el.dataset.id]; if (d) d.on = !d.on; },
